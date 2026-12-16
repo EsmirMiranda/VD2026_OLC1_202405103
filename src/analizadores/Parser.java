@@ -911,6 +911,16 @@ public class Parser extends java_cup.runtime.lr_parser {
         // Los errores se registran en unrecovered_syntax_error.
     }
 
+    /**
+     * Tokens que deben leerse bien después de un error para darlo por superado.
+     * Con el valor por defecto (3) CUP descarta en silencio los errores que
+     * aparecen justo después de otro; con 1 se reportan todos.
+     */
+    @Override
+    public int error_sync_size() {
+        return 1;
+    }
+
     /** Registra un error sintáctico detectado en una acción de la gramática. */
     public void error(String descripcion, int linea, int columna) {
         errores.add(new ErrorCompi("Sintáctico", descripcion, linea, columna));

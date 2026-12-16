@@ -50,7 +50,9 @@ public class Programa extends Nodo {
                 }
             }
             Funcion main = ctx.funciones.get("Main");
-            if (main != null) {
+            if (main == null) {
+                ctx.error(new ErrorSemantico("No se encontró la función void Main(), punto de entrada del programa", 1, 1));
+            } else {
                 try {
                     if (!main.parametros.isEmpty()) {
                         throw new ErrorSemantico("La función Main no debe recibir parámetros", main.linea, main.columna);

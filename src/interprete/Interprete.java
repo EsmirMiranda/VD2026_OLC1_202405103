@@ -37,6 +37,10 @@ public final class Interprete {
     }
 
     private static Resultado ejecutarEnHilo(String codigo) {
+        // Algunos editores de Windows guardan una marca invisible (BOM) al inicio del archivo.
+        if (codigo.startsWith("\uFEFF")) {
+            codigo = codigo.substring(1);
+        }
         Lexer lexer = new Lexer(new StringReader(codigo));
         Parser parser = new Parser(lexer);
         Programa programa = null;
