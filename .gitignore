@@ -1,0 +1,13 @@
+# Compilados
+bin/
+out/
+*.class
+
+# Reportes generados al ejecutar
+reportes/
+
+# IDE / sistema
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
