@@ -1,0 +1,335 @@
+/*
+ * Analizador sintáctico del lenguaje C#Lite.
+ * Generar con:  java -cp lib/java-cup-11b.jar java_cup.Main -destdir src/analizadores -parser Parser -symbols sym src/analizadores/Parser.cup
+ */
+package analizadores;
+
+import java_cup.runtime.*;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ArrayList;
+import arbol.*;
+import arbol.expresiones.*;
+import arbol.instrucciones.*;
+import entorno.Tipo;
+import entorno.Valor;
+import errores.ErrorCompi;
+
+parser code {:
+    /** Errores sintácticos encontrados. */
+    public final List<ErrorCompi> errores = new ArrayList<>();
+
+    @Override
+    public void syntax_error(Symbol s) {
+        String lexema = s.value == null ? "fin de archivo" : s.value.toString();
+        errores.add(new ErrorCompi("Sintáctico", "No se esperaba el símbolo '" + lexema + "'", s.left, s.right));
+    }
+
+    @Override
+    public void unrecovered_syntax_error(Symbol s) throws java.lang.Exception {
+        String lexema = s.value == null ? "fin de archivo" : s.value.toString();
+        errores.add(new ErrorCompi("Sintáctico",
+                "Error sintáctico irrecuperable cerca de '" + lexema + "'", s.left, s.right));
+    }
+
+    @Override
+    public void report_error(String message, Object info) {
+        // Los errores se registran en syntax_error.
+    }
+
+    @Override
+    public void report_fatal_error(String message, Object info) {
+        // Los errores se registran en unrecovered_syntax_error.
+    }
+
+    /** Registra un error sintáctico detectado en una acción de la gramática. */
+    public void error(String descripcion, int linea, int columna) {
+        errores.add(new ErrorCompi("Sintáctico", descripcion, linea, columna));
+    }
+
+    /** Indica si una expresión puede usarse como sentencia. */
+    public static boolean esLlamada(Expresion e) {
+        return e instanceof Llamada || e instanceof LlamadaMetodo || e instanceof Imprimir || e instanceof FuncionNativa;
+    }
+:}
+
+/* ---------------------------- Terminales ---------------------------- */
+terminal String ENTERO, DECIMAL, CADENA, CARACTER, ID;
+terminal String R_INT, R_DOUBLE, R_STRING, R_BOOL, R_CHAR, R_VOID, R_VAR;
+terminal String R_TRUE, R_FALSE, R_NULL;
+terminal String R_IF, R_ELSE, R_SWITCH, R_CASE, R_DEFAULT, R_FOR, R_WHILE, R_FOREACH, R_IN;
+terminal String R_BREAK, R_CONTINUE, R_RETURN, R_CLASS, R_NEW, R_LIST, R_CONSOLE, R_WRITELINE;
+terminal String MAS_IGUAL, MENOS_IGUAL, INCREMENTO, DECREMENTO;
+terminal String IGUAL_IGUAL, DIFERENTE, MENOR_IGUAL, MAYOR_IGUAL, MENOR, MAYOR;
+terminal String AND, OR, NOT, MAS, MENOS, POR, DIV, MOD, ASIGNACION;
+terminal String PAR_IZQ, PAR_DER, LLAVE_IZQ, LLAVE_DER, COR_IZQ, COR_DER;
+terminal String PYC, COMA, PUNTO, DOS_PUNTOS;
+terminal UMENOS;
+
+/* --------------------------- No terminales --------------------------- */
+non terminal Programa inicio;
+non terminal LinkedList<Instruccion> globales, instrucciones;
+non terminal Instruccion global, instruccion, declaracion, asignacion;
+non terminal Instruccion sent_if, sent_while, sent_for, sent_foreach, sent_switch;
+non terminal Funcion funcion;
+non terminal Clase clase;
+non terminal Bloque bloque;
+non terminal Tipo tipo;
+non terminal String nativo;
+non terminal LinkedList<Parametro> parametros, lista_parametros;
+non terminal Parametro parametro;
+non terminal LinkedList<Expresion> argumentos, lista_expresiones;
+non terminal Expresion expresion, postfijo, primario;
+non terminal LinkedList<Caso> casos;
+non terminal Caso caso;
+non terminal LinkedList<Object> miembros;
+non terminal Object miembro;
+non terminal LinkedList<Object[]> inicializadores, lista_inicializadores;
+
+/* --------------------- Precedencia y asociatividad -------------------- */
+precedence left OR;
+precedence left AND;
+precedence left IGUAL_IGUAL, DIFERENTE;
+precedence left MENOR, MAYOR, MENOR_IGUAL, MAYOR_IGUAL;
+precedence left MAS, MENOS;
+precedence left POR, DIV, MOD;
+precedence right NOT, UMENOS;
+
+start with inicio;
+
+/* ------------------------------ Gramática ----------------------------- */
+
+inicio ::= globales:g   {: RESULT = new Programa(g); :}
+         |              {: RESULT = new Programa(new LinkedList<>()); :}
+         ;
+
+globales ::= globales:g global:i    {: if (i != null) g.add(i); RESULT = g; :}
+           | global:i               {: RESULT = new LinkedList<>(); if (i != null) RESULT.add(i); :}
+           ;
+
+global ::= instruccion:i    {: RESULT = i; :}
+         | funcion:f        {: RESULT = f; :}
+         | clase:c          {: RESULT = c; :}
+         ;
+
+instrucciones ::= instrucciones:l instruccion:i {: if (i != null) l.add(i); RESULT = l; :}
+                | instruccion:i                 {: RESULT = new LinkedList<>(); if (i != null) RESULT.add(i); :}
+                ;
+
+bloque ::= LLAVE_IZQ:a instrucciones:l LLAVE_DER   {: RESULT = new Bloque(l, aleft, aright); :}
+         | LLAVE_IZQ:a LLAVE_DER                   {: RESULT = new Bloque(new LinkedList<>(), aleft, aright); :}
+         ;
+
+instruccion ::= declaracion:d PYC       {: RESULT = d; :}
+              | asignacion:a PYC        {: RESULT = a; :}
+              | postfijo:p PYC
+                {:
+                    if (parser.esLlamada(p)) {
+                        RESULT = new SentenciaExpresion(p, pleft, pright);
+                    } else {
+                        parser.error("La expresión no es una sentencia válida (solo se permiten llamadas, asignaciones o declaraciones)", pleft, pright);
+                        RESULT = null;
+                    }
+                :}
+              | sent_if:s               {: RESULT = s; :}
+              | sent_while:s            {: RESULT = s; :}
+              | sent_for:s              {: RESULT = s; :}
+              | sent_foreach:s          {: RESULT = s; :}
+              | sent_switch:s           {: RESULT = s; :}
+              | bloque:b                {: RESULT = b; :}
+              | R_BREAK:b PYC           {: RESULT = new Transferencia(Transferencia.Accion.BREAK, null, bleft, bright); :}
+              | R_CONTINUE:c PYC        {: RESULT = new Transferencia(Transferencia.Accion.CONTINUE, null, cleft, cright); :}
+              | R_RETURN:r PYC          {: RESULT = new Transferencia(Transferencia.Accion.RETURN, null, rleft, rright); :}
+              | R_RETURN:r expresion:e PYC {: RESULT = new Transferencia(Transferencia.Accion.RETURN, e, rleft, rright); :}
+              | error PYC               {: RESULT = null; :}
+              ;
+
+declaracion ::= tipo:t ID:id                            {: RESULT = new Declaracion(t, id, null, idleft, idright); :}
+              | tipo:t ID:id ASIGNACION expresion:e     {: RESULT = new Declaracion(t, id, e, idleft, idright); :}
+              | R_VAR ID:id ASIGNACION expresion:e      {: RESULT = new Declaracion(null, id, e, idleft, idright); :}
+              ;
+
+asignacion ::= postfijo:p ASIGNACION:o expresion:e  {: RESULT = new Asignacion(p, "=", e, "=", oleft, oright); :}
+             | postfijo:p MAS_IGUAL:o expresion:e   {: RESULT = new Asignacion(p, "+=", e, "+=", oleft, oright); :}
+             | postfijo:p MENOS_IGUAL:o expresion:e {: RESULT = new Asignacion(p, "-=", e, "-=", oleft, oright); :}
+             | postfijo:p INCREMENTO:o
+               {: RESULT = new Asignacion(p, "+=", new Literal(Valor.entero(1), "1", oleft, oright), "++", oleft, oright); :}
+             | postfijo:p DECREMENTO:o
+               {: RESULT = new Asignacion(p, "-=", new Literal(Valor.entero(1), "1", oleft, oright), "--", oleft, oright); :}
+             ;
+
+tipo ::= R_INT                      {: RESULT = Tipo.INT; :}
+       | R_DOUBLE                   {: RESULT = Tipo.DOUBLE; :}
+       | R_STRING                   {: RESULT = Tipo.STRING; :}
+       | R_BOOL                     {: RESULT = Tipo.BOOL; :}
+       | R_CHAR                     {: RESULT = Tipo.CHAR; :}
+       | R_LIST MENOR tipo:t MAYOR  {: RESULT = Tipo.lista(t); :}
+       | ID:id                      {: RESULT = Tipo.clase(id); :}
+       ;
+
+nativo ::= R_INT:t      {: RESULT = "int"; :}
+         | R_DOUBLE:t   {: RESULT = "double"; :}
+         | R_STRING:t   {: RESULT = "string"; :}
+         ;
+
+/* --------------------------- Control de flujo -------------------------- */
+
+sent_if ::= R_IF:i PAR_IZQ expresion:c PAR_DER bloque:b
+            {: RESULT = new If(c, b, null, ileft, iright); :}
+          | R_IF:i PAR_IZQ expresion:c PAR_DER bloque:b R_ELSE bloque:s
+            {: RESULT = new If(c, b, s, ileft, iright); :}
+          | R_IF:i PAR_IZQ expresion:c PAR_DER bloque:b R_ELSE sent_if:s
+            {: RESULT = new If(c, b, s, ileft, iright); :}
+          ;
+
+sent_while ::= R_WHILE:w PAR_IZQ expresion:c PAR_DER bloque:b
+               {: RESULT = new While(c, b, wleft, wright); :}
+             ;
+
+sent_for ::= R_FOR:f PAR_IZQ declaracion:i PYC expresion:c PYC asignacion:a PAR_DER bloque:b
+             {: RESULT = new For(i, c, a, b, fleft, fright); :}
+           | R_FOR:f PAR_IZQ asignacion:i PYC expresion:c PYC asignacion:a PAR_DER bloque:b
+             {: RESULT = new For(i, c, a, b, fleft, fright); :}
+           ;
+
+sent_foreach ::= R_FOREACH:f PAR_IZQ tipo:t ID:id R_IN expresion:e PAR_DER bloque:b
+                 {: RESULT = new Foreach(t, id, e, b, fleft, fright); :}
+               | R_FOREACH:f PAR_IZQ R_VAR ID:id R_IN expresion:e PAR_DER bloque:b
+                 {: RESULT = new Foreach(null, id, e, b, fleft, fright); :}
+               ;
+
+sent_switch ::= R_SWITCH:s PAR_IZQ expresion:e PAR_DER LLAVE_IZQ casos:c LLAVE_DER
+                {: RESULT = new Switch(e, c, sleft, sright); :}
+              | R_SWITCH:s PAR_IZQ expresion:e PAR_DER LLAVE_IZQ LLAVE_DER
+                {: RESULT = new Switch(e, new LinkedList<>(), sleft, sright); :}
+              ;
+
+casos ::= casos:l caso:c    {: l.add(c); RESULT = l; :}
+        | caso:c            {: RESULT = new LinkedList<>(); RESULT.add(c); :}
+        ;
+
+caso ::= R_CASE:c expresion:e DOS_PUNTOS instrucciones:l   {: RESULT = new Caso(e, l, cleft, cright); :}
+       | R_CASE:c expresion:e DOS_PUNTOS                   {: RESULT = new Caso(e, new LinkedList<>(), cleft, cright); :}
+       | R_DEFAULT:d DOS_PUNTOS instrucciones:l            {: RESULT = new Caso(null, l, dleft, dright); :}
+       | R_DEFAULT:d DOS_PUNTOS                            {: RESULT = new Caso(null, new LinkedList<>(), dleft, dright); :}
+       ;
+
+/* ------------------------- Funciones y clases ------------------------- */
+
+funcion ::= tipo:t ID:id PAR_IZQ parametros:p PAR_DER bloque:b
+            {: RESULT = new Funcion(t, id, p, b, idleft, idright); :}
+          | R_VOID ID:id PAR_IZQ parametros:p PAR_DER bloque:b
+            {: RESULT = new Funcion(Tipo.VOID, id, p, b, idleft, idright); :}
+          ;
+
+parametros ::= lista_parametros:l   {: RESULT = l; :}
+             |                      {: RESULT = new LinkedList<>(); :}
+             ;
+
+lista_parametros ::= lista_parametros:l COMA parametro:p    {: l.add(p); RESULT = l; :}
+                   | parametro:p                            {: RESULT = new LinkedList<>(); RESULT.add(p); :}
+                   ;
+
+parametro ::= tipo:t ID:id  {: RESULT = new Parametro(t, id, idleft, idright); :}
+            ;
+
+clase ::= R_CLASS ID:id LLAVE_IZQ miembros:m LLAVE_DER
+          {:
+              LinkedList<Parametro> atributos = new LinkedList<>();
+              LinkedList<Funcion> metodos = new LinkedList<>();
+              for (Object o : m) {
+                  if (o instanceof Parametro) atributos.add((Parametro) o);
+                  else if (o instanceof Funcion) metodos.add((Funcion) o);
+              }
+              RESULT = new Clase(id, atributos, metodos, idleft, idright);
+          :}
+        | R_CLASS ID:id LLAVE_IZQ LLAVE_DER
+          {: RESULT = new Clase(id, new LinkedList<>(), new LinkedList<>(), idleft, idright); :}
+        ;
+
+miembros ::= miembros:l miembro:m   {: if (m != null) l.add(m); RESULT = l; :}
+           | miembro:m              {: RESULT = new LinkedList<>(); if (m != null) RESULT.add(m); :}
+           ;
+
+miembro ::= tipo:t ID:id PYC    {: RESULT = new Parametro(t, id, idleft, idright); :}
+          | funcion:f           {: RESULT = f; :}
+          | error PYC           {: RESULT = null; :}
+          ;
+
+/* ----------------------------- Expresiones ----------------------------- */
+
+expresion ::= expresion:a OR:o expresion:b            {: RESULT = new Operacion(a, "||", b, oleft, oright); :}
+            | expresion:a AND:o expresion:b           {: RESULT = new Operacion(a, "&&", b, oleft, oright); :}
+            | expresion:a IGUAL_IGUAL:o expresion:b   {: RESULT = new Operacion(a, "==", b, oleft, oright); :}
+            | expresion:a DIFERENTE:o expresion:b     {: RESULT = new Operacion(a, "!=", b, oleft, oright); :}
+            | expresion:a MENOR:o expresion:b         {: RESULT = new Operacion(a, "<", b, oleft, oright); :}
+            | expresion:a MAYOR:o expresion:b         {: RESULT = new Operacion(a, ">", b, oleft, oright); :}
+            | expresion:a MENOR_IGUAL:o expresion:b   {: RESULT = new Operacion(a, "<=", b, oleft, oright); :}
+            | expresion:a MAYOR_IGUAL:o expresion:b   {: RESULT = new Operacion(a, ">=", b, oleft, oright); :}
+            | expresion:a MAS:o expresion:b           {: RESULT = new Operacion(a, "+", b, oleft, oright); :}
+            | expresion:a MENOS:o expresion:b         {: RESULT = new Operacion(a, "-", b, oleft, oright); :}
+            | expresion:a POR:o expresion:b           {: RESULT = new Operacion(a, "*", b, oleft, oright); :}
+            | expresion:a DIV:o expresion:b           {: RESULT = new Operacion(a, "/", b, oleft, oright); :}
+            | expresion:a MOD:o expresion:b           {: RESULT = new Operacion(a, "%", b, oleft, oright); :}
+            | MENOS:o expresion:a                     {: RESULT = new Unaria("-", a, oleft, oright); :}  %prec UMENOS
+            | NOT:o expresion:a                       {: RESULT = new Unaria("!", a, oleft, oright); :}
+            | postfijo:p                              {: RESULT = p; :}
+            ;
+
+postfijo ::= postfijo:p PUNTO ID:id
+             {: RESULT = new AccesoAtributo(p, id, idleft, idright); :}
+           | postfijo:p PUNTO ID:id PAR_IZQ argumentos:a PAR_DER
+             {: RESULT = new LlamadaMetodo(p, id, a, idleft, idright); :}
+           | postfijo:p COR_IZQ:c expresion:i COR_DER
+             {: RESULT = new AccesoIndice(p, i, cleft, cright); :}
+           | primario:p
+             {: RESULT = p; :}
+           ;
+
+primario ::= ID:id                      {: RESULT = new Identificador(id, idleft, idright); :}
+           | ID:id PAR_IZQ argumentos:a PAR_DER
+             {: RESULT = new Llamada(id, a, idleft, idright); :}
+           | ENTERO:n                   {: RESULT = new Literal(Valor.entero(Integer.parseInt(n)), n, nleft, nright); :}
+           | DECIMAL:n                  {: RESULT = new Literal(Valor.decimal(Double.parseDouble(n)), n, nleft, nright); :}
+           | CADENA:s                   {: RESULT = new Literal(Valor.cadena(s), "\"" + s + "\"", sleft, sright); :}
+           | CARACTER:c                 {: RESULT = new Literal(Valor.caracter(c.charAt(0)), "'" + c + "'", cleft, cright); :}
+           | R_TRUE:t                   {: RESULT = new Literal(Valor.booleano(true), "true", tleft, tright); :}
+           | R_FALSE:f                  {: RESULT = new Literal(Valor.booleano(false), "false", fleft, fright); :}
+           | R_NULL:n                   {: RESULT = new Literal(Valor.NULO, "null", nleft, nright); :}
+           | PAR_IZQ expresion:e PAR_DER {: RESULT = e; :}
+           | R_CONSOLE:c PUNTO R_WRITELINE PAR_IZQ argumentos:a PAR_DER
+             {: RESULT = new Imprimir(a, cleft, cright); :}
+           | nativo:t PUNTO ID:id PAR_IZQ argumentos:a PAR_DER
+             {: RESULT = new FuncionNativa(t, id, a, idleft, idright); :}
+           | R_NEW:n R_LIST MENOR tipo:t MAYOR PAR_IZQ PAR_DER
+             {: RESULT = new NuevaLista(t, new LinkedList<>(), nleft, nright); :}
+           | R_NEW:n R_LIST MENOR tipo:t MAYOR PAR_IZQ PAR_DER LLAVE_IZQ argumentos:a LLAVE_DER
+             {: RESULT = new NuevaLista(t, a, nleft, nright); :}
+           | R_NEW:n ID:id PAR_IZQ PAR_DER
+             {: RESULT = new NuevoObjeto(id, new ArrayList<>(), new ArrayList<>(), nleft, nright); :}
+           | R_NEW:n ID:id PAR_IZQ PAR_DER LLAVE_IZQ inicializadores:l LLAVE_DER
+             {:
+                 List<String> ids = new ArrayList<>();
+                 List<Expresion> valores = new ArrayList<>();
+                 for (Object[] par : l) { ids.add((String) par[0]); valores.add((Expresion) par[1]); }
+                 RESULT = new NuevoObjeto(id, ids, valores, nleft, nright);
+             :}
+           ;
+
+argumentos ::= lista_expresiones:l  {: RESULT = l; :}
+             |                      {: RESULT = new LinkedList<>(); :}
+             ;
+
+lista_expresiones ::= lista_expresiones:l COMA expresion:e  {: l.add(e); RESULT = l; :}
+                    | expresion:e                           {: RESULT = new LinkedList<>(); RESULT.add(e); :}
+                    ;
+
+inicializadores ::= lista_inicializadores:l {: RESULT = l; :}
+                  |                         {: RESULT = new LinkedList<>(); :}
+                  ;
+
+lista_inicializadores ::= lista_inicializadores:l COMA ID:id ASIGNACION expresion:e
+                          {: l.add(new Object[]{id, e}); RESULT = l; :}
+                        | ID:id ASIGNACION expresion:e
+                          {: RESULT = new LinkedList<>(); RESULT.add(new Object[]{id, e}); :}
+                        ;
