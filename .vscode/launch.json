@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Abrir IDE C#Lite",
+            "request": "launch",
+            "mainClass": "gui.Main"
+        },
+        {
+            "type": "java",
+            "name": "Ejecutar archivo .csl abierto (consola)",
+            "request": "launch",
+            "mainClass": "gui.Main",
+            "args": "${file}"
+        }
+    ]
+}

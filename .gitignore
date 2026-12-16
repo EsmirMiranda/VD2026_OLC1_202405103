@@ -1,13 +1,15 @@
 # Compilados
-bin/
-out/
+/bin/
+/out/
 *.class
 
 # Reportes generados al ejecutar
-reportes/
+/reportes/
 
 # IDE / sistema
 .idea/
 *.iml
 .DS_Store
 Thumbs.db
+CSharpLite.jar
+fuentes.txt
