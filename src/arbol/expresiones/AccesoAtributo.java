@@ -1,0 +1,57 @@
+package arbol.expresiones;
+
+import arbol.Expresion;
+import arbol.NodoAst;
+import entorno.Entorno;
+import entorno.Instancia;
+import entorno.Simbolo;
+import entorno.TipoDato;
+import entorno.Valor;
+import errores.ErrorSemantico;
+import java.util.List;
+
+/**
+ * Acceso con punto: objeto.atributo o lista.Count.
+ */
+public class AccesoAtributo extends Expresion {
+
+    public final Expresion objeto;
+    public final String nombre;
+
+    public AccesoAtributo(Expresion objeto, String nombre, int linea, int columna) {
+        super(linea, columna);
+        this.objeto = objeto;
+        this.nombre = nombre;
+    }
+
+    /** Devuelve el símbolo del atributo de una instancia ya evaluada. */
+    public Simbolo atributo(Valor o) {
+        if (o.esVoid() || o.esNulo()) {
+            throw new ErrorSemantico("No se puede acceder al atributo '" + nombre + "' de un valor null", linea, columna);
+        }
+        if (o.tipo.base != TipoDato.CLASS) {
+            throw new ErrorSemantico("El tipo '" + o.tipo + "' no tiene un atributo llamado '" + nombre + "'", linea, columna);
+        }
+        Instancia ins = (Instancia) o.valor;
+        Simbolo s = ins.atributos.get(nombre);
+        if (s == null) {
+            throw new ErrorSemantico("La clase '" + ins.clase + "' no tiene un atributo llamado '" + nombre + "'",
+                    linea, columna);
+        }
+        return s;
+    }
+
+    @Override
+    public Valor evaluar(Entorno env) {
+        Valor o = objeto.evaluar(env);
+        if (!o.esVoid() && !o.esNulo() && o.tipo.base == TipoDato.LIST && nombre.equals("Count")) {
+            return Valor.entero(((List<?>) o.valor).size());
+        }
+        return atributo(o).valor;
+    }
+
+    @Override
+    public NodoAst ast() {
+        return new NodoAst("Acceso: ." + nombre, objeto.ast());
+    }
+}
