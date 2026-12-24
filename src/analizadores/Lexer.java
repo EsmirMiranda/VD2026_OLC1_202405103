@@ -111,18 +111,18 @@ public class Lexer implements java_cup.runtime.Scanner {
     "\2\0\1\1\1\2\1\3\1\4\1\5\2\1\1\6"+
     "\1\7\1\10\1\11\1\12\1\13\1\14\1\15\1\16"+
     "\1\17\1\20\1\21\1\22\1\23\4\24\1\25\1\26"+
-    "\14\24\1\27\1\1\1\30\2\31\1\32\1\33\1\0"+
+    "\15\24\1\27\1\1\1\30\2\31\1\32\1\33\1\0"+
     "\1\34\2\0\1\35\1\36\1\37\1\40\1\41\1\2"+
-    "\1\0\1\42\1\43\1\44\16\24\1\45\1\46\11\24"+
-    "\1\47\1\50\1\51\1\52\15\24\1\53\1\54\1\55"+
-    "\5\24\1\56\3\24\1\57\1\24\1\60\1\24\1\61"+
+    "\1\0\1\42\1\43\1\44\17\24\1\45\1\46\11\24"+
+    "\1\47\1\50\1\51\1\52\16\24\1\53\1\54\1\55"+
+    "\5\24\1\56\3\24\1\57\2\24\1\60\1\24\1\61"+
     "\1\62\4\24\1\63\2\24\1\64\3\24\1\65\1\66"+
-    "\3\24\1\67\1\70\3\24\1\71\4\24\1\72\4\24"+
-    "\1\73\1\24\1\74\1\75\1\76\1\77\2\24\1\100"+
-    "\1\101\1\24\1\102\1\103";
+    "\4\24\1\67\1\70\3\24\1\71\4\24\1\72\5\24"+
+    "\1\73\1\24\1\74\1\75\1\76\1\77\1\24\1\100"+
+    "\1\24\1\101\1\102\1\24\1\103\1\104";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[166];
+    int [] result = new int[173];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -152,25 +152,26 @@ public class Lexer implements java_cup.runtime.Scanner {
     "\0\u0212\0\u0247\0\152\0\152\0\u027c\0\u02b1\0\u02e6\0\u031b"+
     "\0\u0350\0\u0385\0\u03ba\0\152\0\152\0\u03ef\0\u0424\0\u0459"+
     "\0\u048e\0\u04c3\0\u04f8\0\u052d\0\u0562\0\u0597\0\u05cc\0\u0601"+
-    "\0\u0636\0\152\0\u066b\0\152\0\u06a0\0\u06d5\0\152\0\152"+
-    "\0\u070a\0\152\0\u073f\0\u0774\0\152\0\152\0\152\0\152"+
-    "\0\152\0\u07a9\0\u07de\0\152\0\152\0\152\0\u0813\0\u0848"+
+    "\0\u0636\0\u066b\0\152\0\u06a0\0\152\0\u06d5\0\u070a\0\152"+
+    "\0\152\0\u073f\0\152\0\u0774\0\u07a9\0\152\0\152\0\152"+
+    "\0\152\0\152\0\u07de\0\u0813\0\152\0\152\0\152\0\u0848"+
     "\0\u087d\0\u08b2\0\u08e7\0\u091c\0\u0951\0\u0986\0\u09bb\0\u09f0"+
-    "\0\u0a25\0\u0a5a\0\u0a8f\0\u0ac4\0\u031b\0\u0af9\0\u0b2e\0\u0b63"+
-    "\0\u0b98\0\u0bcd\0\u0c02\0\u0c37\0\u0c6c\0\u0ca1\0\u0cd6\0\152"+
-    "\0\152\0\152\0\u07de\0\u0d0b\0\u0d40\0\u0d75\0\u0daa\0\u0ddf"+
+    "\0\u0a25\0\u0a5a\0\u0a8f\0\u0ac4\0\u0af9\0\u0b2e\0\u031b\0\u0b63"+
+    "\0\u0b98\0\u0bcd\0\u0c02\0\u0c37\0\u0c6c\0\u0ca1\0\u0cd6\0\u0d0b"+
+    "\0\u0d40\0\152\0\152\0\152\0\u0813\0\u0d75\0\u0daa\0\u0ddf"+
     "\0\u0e14\0\u0e49\0\u0e7e\0\u0eb3\0\u0ee8\0\u0f1d\0\u0f52\0\u0f87"+
-    "\0\u0fbc\0\u031b\0\u031b\0\u0ff1\0\u1026\0\u105b\0\u1090\0\u10c5"+
-    "\0\u031b\0\u10fa\0\u112f\0\u1164\0\u031b\0\u1199\0\u031b\0\u11ce"+
-    "\0\u031b\0\u031b\0\u1203\0\u1238\0\u126d\0\u12a2\0\u031b\0\u12d7"+
-    "\0\u130c\0\u031b\0\u1341\0\u1376\0\u13ab\0\u031b\0\u031b\0\u13e0"+
-    "\0\u1415\0\u144a\0\u031b\0\u031b\0\u147f\0\u14b4\0\u14e9\0\u031b"+
-    "\0\u151e\0\u1553\0\u1588\0\u15bd\0\u031b\0\u15f2\0\u1627\0\u165c"+
-    "\0\u1691\0\u031b\0\u16c6\0\u031b\0\u031b\0\u031b\0\u031b\0\u16fb"+
-    "\0\u1730\0\u031b\0\u031b\0\u1765\0\u031b\0\u031b";
+    "\0\u0fbc\0\u0ff1\0\u1026\0\u105b\0\u031b\0\u031b\0\u1090\0\u10c5"+
+    "\0\u10fa\0\u112f\0\u1164\0\u031b\0\u1199\0\u11ce\0\u1203\0\u031b"+
+    "\0\u1238\0\u126d\0\u031b\0\u12a2\0\u031b\0\u031b\0\u12d7\0\u130c"+
+    "\0\u1341\0\u1376\0\u031b\0\u13ab\0\u13e0\0\u031b\0\u1415\0\u144a"+
+    "\0\u147f\0\u031b\0\u031b\0\u14b4\0\u14e9\0\u151e\0\u1553\0\u031b"+
+    "\0\u031b\0\u1588\0\u15bd\0\u15f2\0\u031b\0\u1627\0\u165c\0\u1691"+
+    "\0\u16c6\0\u031b\0\u16fb\0\u1730\0\u1765\0\u179a\0\u17cf\0\u031b"+
+    "\0\u1804\0\u031b\0\u031b\0\u031b\0\u031b\0\u1839\0\u031b\0\u186e"+
+    "\0\u031b\0\u031b\0\u18a3\0\u031b\0\u031b";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[166];
+    int [] result = new int[173];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -196,114 +197,120 @@ public class Lexer implements java_cup.runtime.Scanner {
     "\1\3\2\4\1\3\1\4\1\5\1\6\1\7\1\10"+
     "\1\11\1\12\1\13\1\14\1\15\1\16\1\17\1\20"+
     "\1\21\1\22\1\23\1\24\1\25\1\26\1\27\1\30"+
-    "\1\31\1\32\1\33\1\34\1\3\1\35\1\30\1\36"+
-    "\1\37\1\40\1\41\1\42\2\30\1\43\2\30\1\44"+
-    "\1\30\1\45\1\46\1\47\1\30\1\50\1\51\1\52"+
-    "\1\53\1\54\14\55\1\56\50\55\66\0\2\4\1\0"+
-    "\1\4\106\0\1\57\36\0\2\6\1\0\3\6\1\60"+
-    "\26\6\1\61\27\6\10\0\1\62\54\0\2\63\1\0"+
-    "\6\63\1\0\23\63\1\64\27\63\15\0\1\65\10\0"+
-    "\1\66\55\0\1\67\6\0\1\70\52\0\1\71\4\0"+
-    "\1\72\63\0\1\73\1\0\1\22\70\0\1\74\64\0"+
-    "\1\75\64\0\1\76\60\0\1\30\5\0\4\30\3\0"+
-    "\23\30\25\0\1\30\5\0\4\30\3\0\14\30\1\77"+
-    "\6\30\25\0\1\30\5\0\4\30\3\0\10\30\1\100"+
-    "\12\30\25\0\1\30\5\0\4\30\3\0\15\30\1\101"+
-    "\5\30\25\0\1\30\5\0\4\30\3\0\14\30\1\102"+
-    "\1\103\5\30\25\0\1\30\5\0\4\30\3\0\1\104"+
-    "\6\30\1\105\2\30\1\106\1\30\1\107\6\30\25\0"+
-    "\1\30\5\0\4\30\3\0\4\30\1\110\7\30\1\111"+
-    "\6\30\25\0\1\30\5\0\4\30\3\0\12\30\1\112"+
-    "\10\30\25\0\1\30\5\0\4\30\3\0\1\113\13\30"+
-    "\1\114\6\30\25\0\1\30\5\0\4\30\3\0\5\30"+
-    "\1\115\5\30\1\116\7\30\25\0\1\30\5\0\4\30"+
-    "\3\0\4\30\1\117\13\30\1\120\2\30\25\0\1\30"+
-    "\5\0\4\30\3\0\4\30\1\121\16\30\25\0\1\30"+
-    "\5\0\4\30\3\0\17\30\1\122\2\30\1\123\25\0"+
-    "\1\30\5\0\4\30\3\0\15\30\1\124\5\30\25\0"+
-    "\1\30\5\0\4\30\3\0\1\125\13\30\1\126\6\30"+
-    "\25\0\1\30\5\0\4\30\3\0\7\30\1\127\13\30"+
-    "\66\0\1\130\1\0\14\55\1\0\50\55\21\0\1\131"+
-    "\43\0\2\6\3\0\60\6\11\0\1\132\53\0\2\63"+
-    "\3\0\60\63\2\72\1\0\62\72\22\0\1\133\64\0"+
-    "\1\30\5\0\4\30\3\0\13\30\1\134\7\30\25\0"+
-    "\1\30\5\0\4\30\3\0\16\30\1\135\4\30\25\0"+
-    "\1\30\5\0\4\30\3\0\10\30\1\136\12\30\25\0"+
-    "\1\30\5\0\4\30\3\0\14\30\1\137\6\30\25\0"+
-    "\1\30\5\0\4\30\3\0\4\30\1\140\16\30\25\0"+
-    "\1\30\5\0\4\30\3\0\16\30\1\141\4\30\25\0"+
-    "\1\30\5\0\4\30\3\0\1\142\22\30\25\0\1\30"+
-    "\5\0\4\30\3\0\1\143\22\30\25\0\1\30\5\0"+
-    "\4\30\3\0\13\30\1\144\7\30\25\0\1\30\5\0"+
-    "\4\30\3\0\5\30\1\145\15\30\25\0\1\30\5\0"+
-    "\4\30\3\0\20\30\1\146\2\30\25\0\1\30\5\0"+
-    "\4\30\3\0\16\30\1\147\4\30\25\0\1\30\5\0"+
-    "\4\30\3\0\12\30\1\150\10\30\25\0\1\30\5\0"+
-    "\4\30\3\0\15\30\1\151\5\30\25\0\1\30\5\0"+
-    "\4\30\3\0\17\30\1\152\3\30\25\0\1\30\5\0"+
-    "\4\30\3\0\22\30\1\153\25\0\1\30\5\0\4\30"+
-    "\3\0\12\30\1\154\10\30\25\0\1\30\5\0\4\30"+
-    "\3\0\17\30\1\155\3\30\25\0\1\30\5\0\4\30"+
-    "\3\0\15\30\1\156\5\30\25\0\1\30\5\0\4\30"+
-    "\3\0\10\30\1\157\12\30\25\0\1\30\5\0\4\30"+
-    "\3\0\20\30\1\160\2\30\25\0\1\30\5\0\4\30"+
+    "\1\31\1\32\1\33\1\34\1\3\1\35\1\36\1\37"+
+    "\1\40\1\41\1\42\1\43\2\30\1\44\2\30\1\45"+
+    "\1\30\1\46\1\47\1\50\1\30\1\51\1\52\1\53"+
+    "\1\54\1\55\14\56\1\57\50\56\66\0\2\4\1\0"+
+    "\1\4\106\0\1\60\36\0\2\6\1\0\3\6\1\61"+
+    "\26\6\1\62\27\6\10\0\1\63\54\0\2\64\1\0"+
+    "\6\64\1\0\23\64\1\65\27\64\15\0\1\66\10\0"+
+    "\1\67\55\0\1\70\6\0\1\71\52\0\1\72\4\0"+
+    "\1\73\63\0\1\74\1\0\1\22\70\0\1\75\64\0"+
+    "\1\76\64\0\1\77\60\0\1\30\5\0\4\30\3\0"+
+    "\23\30\25\0\1\30\5\0\4\30\3\0\14\30\1\100"+
+    "\6\30\25\0\1\30\5\0\4\30\3\0\10\30\1\101"+
+    "\12\30\25\0\1\30\5\0\4\30\3\0\15\30\1\102"+
+    "\5\30\25\0\1\30\5\0\4\30\3\0\20\30\1\103"+
+    "\2\30\25\0\1\30\5\0\4\30\3\0\14\30\1\104"+
+    "\1\105\5\30\25\0\1\30\5\0\4\30\3\0\1\106"+
+    "\6\30\1\107\2\30\1\110\1\30\1\111\6\30\25\0"+
+    "\1\30\5\0\4\30\3\0\4\30\1\112\7\30\1\113"+
+    "\6\30\25\0\1\30\5\0\4\30\3\0\12\30\1\114"+
+    "\10\30\25\0\1\30\5\0\4\30\3\0\1\115\13\30"+
+    "\1\116\6\30\25\0\1\30\5\0\4\30\3\0\5\30"+
+    "\1\117\5\30\1\120\7\30\25\0\1\30\5\0\4\30"+
+    "\3\0\4\30\1\121\13\30\1\122\2\30\25\0\1\30"+
+    "\5\0\4\30\3\0\4\30\1\123\16\30\25\0\1\30"+
+    "\5\0\4\30\3\0\17\30\1\124\2\30\1\125\25\0"+
+    "\1\30\5\0\4\30\3\0\15\30\1\126\5\30\25\0"+
+    "\1\30\5\0\4\30\3\0\1\127\13\30\1\130\6\30"+
+    "\25\0\1\30\5\0\4\30\3\0\7\30\1\131\13\30"+
+    "\66\0\1\132\1\0\14\56\1\0\50\56\21\0\1\133"+
+    "\43\0\2\6\3\0\60\6\11\0\1\134\53\0\2\64"+
+    "\3\0\60\64\2\73\1\0\62\73\22\0\1\135\64\0"+
+    "\1\30\5\0\4\30\3\0\13\30\1\136\7\30\25\0"+
+    "\1\30\5\0\4\30\3\0\16\30\1\137\4\30\25\0"+
+    "\1\30\5\0\4\30\3\0\10\30\1\140\12\30\25\0"+
+    "\1\30\5\0\4\30\3\0\17\30\1\141\3\30\25\0"+
+    "\1\30\5\0\4\30\3\0\14\30\1\142\6\30\25\0"+
+    "\1\30\5\0\4\30\3\0\4\30\1\143\16\30\25\0"+
+    "\1\30\5\0\4\30\3\0\16\30\1\144\4\30\25\0"+
+    "\1\30\5\0\4\30\3\0\1\145\22\30\25\0\1\30"+
+    "\5\0\4\30\3\0\1\146\22\30\25\0\1\30\5\0"+
+    "\4\30\3\0\13\30\1\147\7\30\25\0\1\30\5\0"+
+    "\4\30\3\0\5\30\1\150\15\30\25\0\1\30\5\0"+
+    "\4\30\3\0\20\30\1\151\2\30\25\0\1\30\5\0"+
+    "\4\30\3\0\16\30\1\152\4\30\25\0\1\30\5\0"+
+    "\4\30\3\0\12\30\1\153\10\30\25\0\1\30\5\0"+
+    "\4\30\3\0\15\30\1\154\5\30\25\0\1\30\5\0"+
+    "\4\30\3\0\17\30\1\155\3\30\25\0\1\30\5\0"+
+    "\4\30\3\0\22\30\1\156\25\0\1\30\5\0\4\30"+
+    "\3\0\12\30\1\157\10\30\25\0\1\30\5\0\4\30"+
+    "\3\0\17\30\1\160\3\30\25\0\1\30\5\0\4\30"+
     "\3\0\15\30\1\161\5\30\25\0\1\30\5\0\4\30"+
     "\3\0\10\30\1\162\12\30\25\0\1\30\5\0\4\30"+
-    "\3\0\10\30\1\163\12\30\25\0\1\30\5\0\4\30"+
-    "\3\0\16\30\1\164\4\30\25\0\1\30\5\0\4\30"+
-    "\3\0\17\30\1\165\3\30\25\0\1\30\5\0\4\30"+
-    "\3\0\17\30\1\166\3\30\25\0\1\30\5\0\4\30"+
-    "\3\0\12\30\1\167\10\30\25\0\1\30\5\0\4\30"+
-    "\3\0\1\170\22\30\25\0\1\30\5\0\4\30\3\0"+
-    "\4\30\1\171\16\30\25\0\1\30\5\0\4\30\3\0"+
-    "\15\30\1\172\5\30\25\0\1\30\5\0\4\30\3\0"+
-    "\16\30\1\173\4\30\25\0\1\30\5\0\4\30\3\0"+
-    "\17\30\1\174\3\30\25\0\1\30\5\0\4\30\3\0"+
-    "\1\175\22\30\25\0\1\30\5\0\4\30\3\0\1\30"+
-    "\1\176\21\30\25\0\1\30\5\0\4\30\3\0\4\30"+
-    "\1\177\16\30\25\0\1\30\5\0\4\30\3\0\16\30"+
-    "\1\200\4\30\25\0\1\30\5\0\4\30\3\0\4\30"+
-    "\1\201\16\30\25\0\1\30\5\0\4\30\3\0\12\30"+
-    "\1\202\10\30\25\0\1\30\5\0\4\30\3\0\20\30"+
-    "\1\203\2\30\25\0\1\30\5\0\4\30\3\0\10\30"+
-    "\1\204\12\30\25\0\1\30\5\0\4\30\3\0\17\30"+
-    "\1\205\3\30\25\0\1\30\5\0\4\30\3\0\4\30"+
-    "\1\206\16\30\25\0\1\30\5\0\4\30\3\0\3\30"+
-    "\1\207\17\30\25\0\1\30\5\0\4\30\3\0\12\30"+
-    "\1\210\10\30\25\0\1\30\5\0\4\30\3\0\14\30"+
-    "\1\211\6\30\25\0\1\30\5\0\4\30\3\0\4\30"+
-    "\1\212\16\30\25\0\1\30\5\0\4\30\3\0\11\30"+
-    "\1\213\11\30\25\0\1\30\5\0\4\30\3\0\16\30"+
-    "\1\214\4\30\25\0\1\30\5\0\4\30\3\0\10\30"+
-    "\1\215\12\30\25\0\1\30\5\0\4\30\3\0\20\30"+
-    "\1\216\2\30\25\0\1\30\5\0\4\30\3\0\12\30"+
-    "\1\217\10\30\25\0\1\30\5\0\4\30\3\0\4\30"+
-    "\1\220\16\30\25\0\1\30\5\0\4\30\3\0\1\221"+
-    "\22\30\25\0\1\30\5\0\4\30\3\0\15\30\1\222"+
-    "\5\30\25\0\1\30\5\0\4\30\3\0\13\30\1\223"+
-    "\7\30\25\0\1\30\5\0\4\30\3\0\2\30\1\224"+
-    "\20\30\25\0\1\30\5\0\4\30\3\0\4\30\1\225"+
-    "\16\30\25\0\1\30\5\0\4\30\3\0\12\30\1\226"+
-    "\10\30\25\0\1\30\5\0\2\30\1\227\1\30\3\0"+
-    "\23\30\25\0\1\30\5\0\4\30\3\0\13\30\1\230"+
-    "\7\30\25\0\1\30\5\0\4\30\3\0\12\30\1\231"+
-    "\10\30\25\0\1\30\5\0\4\30\3\0\4\30\1\232"+
-    "\16\30\25\0\1\30\5\0\4\30\3\0\2\30\1\233"+
-    "\20\30\25\0\1\30\5\0\4\30\3\0\13\30\1\234"+
-    "\7\30\25\0\1\30\5\0\4\30\3\0\6\30\1\235"+
-    "\14\30\25\0\1\30\5\0\4\30\3\0\7\30\1\236"+
-    "\13\30\25\0\1\30\5\0\4\30\3\0\4\30\1\237"+
-    "\16\30\25\0\1\30\5\0\4\30\3\0\10\30\1\240"+
-    "\12\30\25\0\1\30\5\0\4\30\3\0\20\30\1\241"+
-    "\2\30\25\0\1\30\5\0\4\30\3\0\17\30\1\242"+
-    "\3\30\25\0\1\30\5\0\4\30\3\0\7\30\1\243"+
-    "\13\30\25\0\1\30\5\0\4\30\3\0\13\30\1\244"+
-    "\7\30\25\0\1\30\5\0\4\30\3\0\4\30\1\245"+
-    "\16\30\25\0\1\30\5\0\4\30\3\0\4\30\1\246"+
-    "\16\30\3\0";
+    "\3\0\20\30\1\163\2\30\25\0\1\30\5\0\4\30"+
+    "\3\0\15\30\1\164\5\30\25\0\1\30\5\0\4\30"+
+    "\3\0\10\30\1\165\12\30\25\0\1\30\5\0\4\30"+
+    "\3\0\10\30\1\166\12\30\25\0\1\30\5\0\4\30"+
+    "\3\0\16\30\1\167\4\30\25\0\1\30\5\0\4\30"+
+    "\3\0\17\30\1\170\3\30\25\0\1\30\5\0\4\30"+
+    "\3\0\17\30\1\171\3\30\25\0\1\30\5\0\4\30"+
+    "\3\0\14\30\1\172\6\30\25\0\1\30\5\0\4\30"+
+    "\3\0\12\30\1\173\10\30\25\0\1\30\5\0\4\30"+
+    "\3\0\1\174\22\30\25\0\1\30\5\0\4\30\3\0"+
+    "\4\30\1\175\16\30\25\0\1\30\5\0\4\30\3\0"+
+    "\15\30\1\176\5\30\25\0\1\30\5\0\4\30\3\0"+
+    "\16\30\1\177\4\30\25\0\1\30\5\0\4\30\3\0"+
+    "\17\30\1\200\3\30\25\0\1\30\5\0\4\30\3\0"+
+    "\1\201\22\30\25\0\1\30\5\0\4\30\3\0\1\30"+
+    "\1\202\21\30\25\0\1\30\5\0\4\30\3\0\4\30"+
+    "\1\203\16\30\25\0\1\30\5\0\4\30\3\0\16\30"+
+    "\1\204\4\30\25\0\1\30\5\0\4\30\3\0\4\30"+
+    "\1\205\16\30\25\0\1\30\5\0\4\30\3\0\12\30"+
+    "\1\206\10\30\25\0\1\30\5\0\4\30\3\0\20\30"+
+    "\1\207\2\30\25\0\1\30\5\0\4\30\3\0\10\30"+
+    "\1\210\12\30\25\0\1\30\5\0\4\30\3\0\17\30"+
+    "\1\211\3\30\25\0\1\30\5\0\4\30\3\0\4\30"+
+    "\1\212\16\30\25\0\1\30\5\0\4\30\3\0\3\30"+
+    "\1\213\17\30\25\0\1\30\5\0\4\30\3\0\12\30"+
+    "\1\214\10\30\25\0\1\30\5\0\4\30\3\0\14\30"+
+    "\1\215\6\30\25\0\1\30\5\0\4\30\3\0\4\30"+
+    "\1\216\16\30\25\0\1\30\5\0\4\30\3\0\15\30"+
+    "\1\217\5\30\25\0\1\30\5\0\4\30\3\0\11\30"+
+    "\1\220\11\30\25\0\1\30\5\0\4\30\3\0\16\30"+
+    "\1\221\4\30\25\0\1\30\5\0\4\30\3\0\10\30"+
+    "\1\222\12\30\25\0\1\30\5\0\4\30\3\0\20\30"+
+    "\1\223\2\30\25\0\1\30\5\0\4\30\3\0\12\30"+
+    "\1\224\10\30\25\0\1\30\5\0\4\30\3\0\4\30"+
+    "\1\225\16\30\25\0\1\30\5\0\4\30\3\0\1\226"+
+    "\22\30\25\0\1\30\5\0\4\30\3\0\15\30\1\227"+
+    "\5\30\25\0\1\30\5\0\4\30\3\0\13\30\1\230"+
+    "\7\30\25\0\1\30\5\0\4\30\3\0\2\30\1\231"+
+    "\20\30\25\0\1\30\5\0\4\30\3\0\4\30\1\232"+
+    "\16\30\25\0\1\30\5\0\4\30\3\0\12\30\1\233"+
+    "\10\30\25\0\1\30\5\0\2\30\1\234\1\30\3\0"+
+    "\23\30\25\0\1\30\5\0\4\30\3\0\10\30\1\235"+
+    "\12\30\25\0\1\30\5\0\4\30\3\0\13\30\1\236"+
+    "\7\30\25\0\1\30\5\0\4\30\3\0\12\30\1\237"+
+    "\10\30\25\0\1\30\5\0\4\30\3\0\4\30\1\240"+
+    "\16\30\25\0\1\30\5\0\4\30\3\0\2\30\1\241"+
+    "\20\30\25\0\1\30\5\0\4\30\3\0\13\30\1\242"+
+    "\7\30\25\0\1\30\5\0\4\30\3\0\6\30\1\243"+
+    "\14\30\25\0\1\30\5\0\4\30\3\0\7\30\1\244"+
+    "\13\30\25\0\1\30\5\0\4\30\3\0\4\30\1\245"+
+    "\16\30\25\0\1\30\5\0\4\30\3\0\10\30\1\246"+
+    "\12\30\25\0\1\30\5\0\4\30\3\0\1\247\22\30"+
+    "\25\0\1\30\5\0\4\30\3\0\20\30\1\250\2\30"+
+    "\25\0\1\30\5\0\4\30\3\0\17\30\1\251\3\30"+
+    "\25\0\1\30\5\0\4\30\3\0\7\30\1\252\13\30"+
+    "\25\0\1\30\5\0\4\30\3\0\13\30\1\253\7\30"+
+    "\25\0\1\30\5\0\4\30\3\0\4\30\1\254\16\30"+
+    "\25\0\1\30\5\0\4\30\3\0\4\30\1\255\16\30"+
+    "\3\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[6042];
+    int [] result = new int[6360];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -347,12 +354,12 @@ public class Lexer implements java_cup.runtime.Scanner {
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
     "\2\0\1\11\3\1\1\11\2\1\3\11\1\1\1\11"+
-    "\1\1\1\11\2\1\2\11\7\1\2\11\14\1\1\11"+
+    "\1\1\1\11\2\1\2\11\7\1\2\11\15\1\1\11"+
     "\1\1\1\11\2\1\2\11\1\0\1\11\2\0\5\11"+
-    "\1\1\1\0\3\11\31\1\3\11\114\1";
+    "\1\1\1\0\3\11\32\1\3\11\121\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[166];
+    int [] result = new int[173];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -902,7 +909,7 @@ public class Lexer implements java_cup.runtime.Scanner {
                     error("Comentario multilínea sin cerrar", comentarioLinea, comentarioColumna);
                     return new Symbol(sym.EOF, yyline + 1, yycolumn + 1, "fin de archivo");
             }  // fall though
-            case 167: break;
+            case 174: break;
             default:
           {     return new Symbol(sym.EOF, yyline + 1, yycolumn + 1, "fin de archivo");
  }
@@ -914,67 +921,67 @@ public class Lexer implements java_cup.runtime.Scanner {
             { error("El símbolo '" + yytext() + "' no es aceptado en el lenguaje", yyline + 1, yycolumn + 1);
             }
           // fall through
-          case 68: break;
+          case 69: break;
           case 2:
             { /* se ignora */
             }
           // fall through
-          case 69: break;
+          case 70: break;
           case 3:
             { return simbolo(sym.NOT, "Operador lógico");
             }
           // fall through
-          case 70: break;
+          case 71: break;
           case 4:
             { error("Cadena sin cerrar: " + yytext(), yyline + 1, yycolumn + 1);
             }
           // fall through
-          case 71: break;
+          case 72: break;
           case 5:
             { return simbolo(sym.MOD, "Operador aritmético");
             }
           // fall through
-          case 72: break;
+          case 73: break;
           case 6:
             { return simbolo(sym.PAR_IZQ, "Paréntesis");
             }
           // fall through
-          case 73: break;
+          case 74: break;
           case 7:
             { return simbolo(sym.PAR_DER, "Paréntesis");
             }
           // fall through
-          case 74: break;
+          case 75: break;
           case 8:
             { return simbolo(sym.POR, "Operador aritmético");
             }
           // fall through
-          case 75: break;
+          case 76: break;
           case 9:
             { return simbolo(sym.MAS, "Operador aritmético");
             }
           // fall through
-          case 76: break;
+          case 77: break;
           case 10:
             { return simbolo(sym.COMA, "Coma");
             }
           // fall through
-          case 77: break;
+          case 78: break;
           case 11:
             { return simbolo(sym.MENOS, "Operador aritmético");
             }
           // fall through
-          case 78: break;
+          case 79: break;
           case 12:
             { return simbolo(sym.PUNTO, "Punto");
             }
           // fall through
-          case 79: break;
+          case 80: break;
           case 13:
             { return simbolo(sym.DIV, "Operador aritmético");
             }
           // fall through
-          case 80: break;
+          case 81: break;
           case 14:
             { try {
                         Integer.parseInt(yytext());
@@ -985,274 +992,279 @@ public class Lexer implements java_cup.runtime.Scanner {
                     return simbolo(sym.ENTERO, "Entero (int)");
             }
           // fall through
-          case 81: break;
+          case 82: break;
           case 15:
             { return simbolo(sym.DOS_PUNTOS, "Dos puntos");
             }
           // fall through
-          case 82: break;
+          case 83: break;
           case 16:
             { return simbolo(sym.PYC, "Punto y coma");
             }
           // fall through
-          case 83: break;
+          case 84: break;
           case 17:
             { return simbolo(sym.MENOR, "Operador relacional");
             }
           // fall through
-          case 84: break;
+          case 85: break;
           case 18:
             { return simbolo(sym.ASIGNACION, "Asignación");
             }
           // fall through
-          case 85: break;
+          case 86: break;
           case 19:
             { return simbolo(sym.MAYOR, "Operador relacional");
             }
           // fall through
-          case 86: break;
+          case 87: break;
           case 20:
             { return simbolo(sym.ID, "Identificador");
             }
           // fall through
-          case 87: break;
+          case 88: break;
           case 21:
             { return simbolo(sym.COR_IZQ, "Corchete");
             }
           // fall through
-          case 88: break;
+          case 89: break;
           case 22:
             { return simbolo(sym.COR_DER, "Corchete");
             }
           // fall through
-          case 89: break;
+          case 90: break;
           case 23:
             { return simbolo(sym.LLAVE_IZQ, "Llave");
             }
           // fall through
-          case 90: break;
+          case 91: break;
           case 24:
             { return simbolo(sym.LLAVE_DER, "Llave");
             }
           // fall through
-          case 91: break;
+          case 92: break;
           case 25:
             { /* contenido del comentario */
             }
           // fall through
-          case 92: break;
+          case 93: break;
           case 26:
             { return simbolo(sym.DIFERENTE, "Operador relacional");
             }
           // fall through
-          case 93: break;
+          case 94: break;
           case 27:
             { String t = yytext();
                     return simbolo(sym.CADENA, "Cadena (string)", quitarEscapes(t.substring(1, t.length() - 1)));
             }
           // fall through
-          case 94: break;
+          case 95: break;
           case 28:
             { return simbolo(sym.AND, "Operador lógico");
             }
           // fall through
-          case 95: break;
+          case 96: break;
           case 29:
             { return simbolo(sym.INCREMENTO, "Incremento");
             }
           // fall through
-          case 96: break;
+          case 97: break;
           case 30:
             { return simbolo(sym.MAS_IGUAL, "Asignación suma");
             }
           // fall through
-          case 97: break;
+          case 98: break;
           case 31:
             { return simbolo(sym.DECREMENTO, "Decremento");
             }
           // fall through
-          case 98: break;
+          case 99: break;
           case 32:
             { return simbolo(sym.MENOS_IGUAL, "Asignación resta");
             }
           // fall through
-          case 99: break;
+          case 100: break;
           case 33:
             { comentarioLinea = yyline + 1; comentarioColumna = yycolumn + 1; yybegin(COMENTARIO);
             }
           // fall through
-          case 100: break;
+          case 101: break;
           case 34:
             { return simbolo(sym.MENOR_IGUAL, "Operador relacional");
             }
           // fall through
-          case 101: break;
+          case 102: break;
           case 35:
             { return simbolo(sym.IGUAL_IGUAL, "Operador relacional");
             }
           // fall through
-          case 102: break;
+          case 103: break;
           case 36:
             { return simbolo(sym.MAYOR_IGUAL, "Operador relacional");
             }
           // fall through
-          case 103: break;
+          case 104: break;
           case 37:
             { return simbolo(sym.R_IF, "Palabra reservada");
             }
           // fall through
-          case 104: break;
+          case 105: break;
           case 38:
             { return simbolo(sym.R_IN, "Palabra reservada");
             }
           // fall through
-          case 105: break;
+          case 106: break;
           case 39:
             { return simbolo(sym.OR, "Operador lógico");
             }
           // fall through
-          case 106: break;
+          case 107: break;
           case 40:
             { yybegin(YYINITIAL);
             }
           // fall through
-          case 107: break;
+          case 108: break;
           case 41:
             { String t = yytext();
                     return simbolo(sym.CARACTER, "Carácter (char)", quitarEscapes(t.substring(1, t.length() - 1)));
             }
           // fall through
-          case 108: break;
+          case 109: break;
           case 42:
             { return simbolo(sym.DECIMAL, "Decimal (double)");
             }
           // fall through
-          case 109: break;
+          case 110: break;
           case 43:
             { return simbolo(sym.R_FOR, "Palabra reservada");
             }
           // fall through
-          case 110: break;
+          case 111: break;
           case 44:
             { return simbolo(sym.R_INT, "Palabra reservada");
             }
           // fall through
-          case 111: break;
+          case 112: break;
           case 45:
             { return simbolo(sym.R_NEW, "Palabra reservada");
             }
           // fall through
-          case 112: break;
+          case 113: break;
           case 46:
             { return simbolo(sym.R_VAR, "Palabra reservada");
             }
           // fall through
-          case 113: break;
+          case 114: break;
           case 47:
             { return simbolo(sym.R_LIST, "Palabra reservada");
             }
           // fall through
-          case 114: break;
+          case 115: break;
           case 48:
             { return simbolo(sym.R_BOOL, "Palabra reservada");
             }
           // fall through
-          case 115: break;
+          case 116: break;
           case 49:
             { return simbolo(sym.R_CASE, "Palabra reservada");
             }
           // fall through
-          case 116: break;
+          case 117: break;
           case 50:
             { return simbolo(sym.R_CHAR, "Palabra reservada");
             }
           // fall through
-          case 117: break;
+          case 118: break;
           case 51:
             { return simbolo(sym.R_ELSE, "Palabra reservada");
             }
           // fall through
-          case 118: break;
+          case 119: break;
           case 52:
             { return simbolo(sym.R_NULL, "Nulo");
             }
           // fall through
-          case 119: break;
+          case 120: break;
           case 53:
             { return simbolo(sym.R_TRUE, "Booleano");
             }
           // fall through
-          case 120: break;
+          case 121: break;
           case 54:
             { return simbolo(sym.R_VOID, "Palabra reservada");
             }
           // fall through
-          case 121: break;
+          case 122: break;
           case 55:
             { return simbolo(sym.R_BREAK, "Palabra reservada");
             }
           // fall through
-          case 122: break;
+          case 123: break;
           case 56:
             { return simbolo(sym.R_CLASS, "Palabra reservada");
             }
           // fall through
-          case 123: break;
+          case 124: break;
           case 57:
             { return simbolo(sym.R_FALSE, "Booleano");
             }
           // fall through
-          case 124: break;
+          case 125: break;
           case 58:
             { return simbolo(sym.R_WHILE, "Palabra reservada");
             }
           // fall through
-          case 125: break;
+          case 126: break;
           case 59:
             { return simbolo(sym.R_DOUBLE, "Palabra reservada");
             }
           // fall through
-          case 126: break;
+          case 127: break;
           case 60:
             { return simbolo(sym.R_RETURN, "Palabra reservada");
             }
           // fall through
-          case 127: break;
+          case 128: break;
           case 61:
             { return simbolo(sym.R_STRING, "Palabra reservada");
             }
           // fall through
-          case 128: break;
+          case 129: break;
           case 62:
             { return simbolo(sym.R_SWITCH, "Palabra reservada");
             }
           // fall through
-          case 129: break;
+          case 130: break;
           case 63:
             { return simbolo(sym.R_CONSOLE, "Palabra reservada");
             }
           // fall through
-          case 130: break;
-          case 64:
-            { return simbolo(sym.R_DEFAULT, "Palabra reservada");
-            }
-          // fall through
           case 131: break;
-          case 65:
-            { return simbolo(sym.R_FOREACH, "Palabra reservada");
+          case 64:
+            { return simbolo(sym.R_AUTORIA, "Palabra reservada");
             }
           // fall through
           case 132: break;
-          case 66:
-            { return simbolo(sym.R_CONTINUE, "Palabra reservada");
+          case 65:
+            { return simbolo(sym.R_DEFAULT, "Palabra reservada");
             }
           // fall through
           case 133: break;
-          case 67:
-            { return simbolo(sym.R_WRITELINE, "Palabra reservada");
+          case 66:
+            { return simbolo(sym.R_FOREACH, "Palabra reservada");
             }
           // fall through
           case 134: break;
+          case 67:
+            { return simbolo(sym.R_CONTINUE, "Palabra reservada");
+            }
+          // fall through
+          case 135: break;
+          case 68:
+            { return simbolo(sym.R_WRITELINE, "Palabra reservada");
+            }
+          // fall through
+          case 136: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

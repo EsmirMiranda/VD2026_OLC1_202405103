@@ -68,7 +68,7 @@ terminal String ENTERO, DECIMAL, CADENA, CARACTER, ID;
 terminal String R_INT, R_DOUBLE, R_STRING, R_BOOL, R_CHAR, R_VOID, R_VAR;
 terminal String R_TRUE, R_FALSE, R_NULL;
 terminal String R_IF, R_ELSE, R_SWITCH, R_CASE, R_DEFAULT, R_FOR, R_WHILE, R_FOREACH, R_IN;
-terminal String R_BREAK, R_CONTINUE, R_RETURN, R_CLASS, R_NEW, R_LIST, R_CONSOLE, R_WRITELINE;
+terminal String R_BREAK, R_CONTINUE, R_RETURN, R_CLASS, R_NEW, R_LIST, R_CONSOLE, R_WRITELINE, R_AUTORIA;
 terminal String MAS_IGUAL, MENOS_IGUAL, INCREMENTO, DECREMENTO;
 terminal String IGUAL_IGUAL, DIFERENTE, MENOR_IGUAL, MAYOR_IGUAL, MENOR, MAYOR;
 terminal String AND, OR, NOT, MAS, MENOS, POR, DIV, MOD, ASIGNACION;
@@ -307,7 +307,7 @@ primario ::= ID:id                      {: RESULT = new Identificador(id, idleft
            | R_FALSE:f                  {: RESULT = new Literal(Valor.booleano(false), "false", fleft, fright); :}
            | R_NULL:n                   {: RESULT = new Literal(Valor.NULO, "null", nleft, nright); :}
            | PAR_IZQ expresion:e PAR_DER {: RESULT = e; :}
-           | R_CONSOLE:c PUNTO R_WRITELINE PAR_IZQ argumentos:a PAR_DER
+           | R_AUTORIA:c PAR_IZQ argumentos:a PAR_DER
              {: RESULT = new Imprimir(a, cleft, cright); :}
            | nativo:t PUNTO ID:id PAR_IZQ argumentos:a PAR_DER
              {: RESULT = new FuncionNativa(t, id, a, idleft, idright); :}

@@ -1,0 +1,207 @@
+/* C#Lite - FASE 1 - ARCHIVO INTERMEDIO 2
+   Calificacion automatica por criterio (mayor complejidad).
+   Los casos invalidos se revisan por separado. */
+double puntos = 0.0;
+int aprobadas = 0;
+Console.WriteLine("===== ARCHIVO INTERMEDIO 2 =====");
+
+// 1. Suma y concatenacion - 4 puntos
+Console.WriteLine("\n--- 1. Suma y concatenacion ---");
+int a1 = 12 + 8 + 5;
+double a2 = 4 + 3.25 + 2;
+double a3 = 1.5 + 2.5 + 3.0;
+string a4 = "OLC1" + " - " + "Fase" + " " + "1";
+Console.WriteLine("Esperado 25 9.25 7.0 OLC1 - Fase 1:", a1, a2, a3, a4);
+bool cumple1 = a1 == 25 && a2 == 9.25 && a3 == 7.0 && a4 == "OLC1 - Fase 1";
+double ganado1 = 0.0;
+if (cumple1) {
+    ganado1 = 4.0;
+    puntos = puntos + ganado1;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple1, "| Puntos:", ganado1, "/ 4");
+
+// 2. Resta - 2 puntos
+Console.WriteLine("\n--- 2. Resta ---");
+int b1 = 50 - 18 - 7;
+double b2 = 10 - 2.75;
+double b3 = 2.5 - 10 - 0.5;
+double b4 = 15.5 - 5.5;
+Console.WriteLine("Esperado 25 7.25 -8.0 10.0:", b1, b2, b3, b4);
+bool cumple2 = b1 == 25 && b2 == 7.25 && b3 == -8.0 && b4 == 10.0;
+double ganado2 = 0.0;
+if (cumple2) {
+    ganado2 = 2.0;
+    puntos = puntos + ganado2;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple2, "| Puntos:", ganado2, "/ 2");
+
+// 3. Multiplicacion - 3 puntos
+Console.WriteLine("\n--- 3. Multiplicacion ---");
+int c1 = 2 * 3 * 4;
+double c2 = 4 * 1.25;
+double c3 = 2.5 * 4 * 2;
+double c4 = -1.5 * -4.0;
+Console.WriteLine("Esperado 24 5.0 20.0 6.0:", c1, c2, c3, c4);
+bool cumple3 = c1 == 24 && c2 == 5.0 && c3 == 20.0 && c4 == 6.0;
+double ganado3 = 0.0;
+if (cumple3) {
+    ganado3 = 3.0;
+    puntos = puntos + ganado3;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple3, "| Puntos:", ganado3, "/ 3");
+
+// 4. Division entera y decimal - 3 puntos
+Console.WriteLine("\n--- 4. Division entera y decimal ---");
+int d1 = 29 / 5;
+int d2 = -15 / 4;
+double d3 = 15 / 4.0;
+double d4 = 15.0 / 4;
+double d5 = 9.0 / 1.5;
+Console.WriteLine("Esperado 5 -3 3.75 3.75 6.0:", d1, d2, d3, d4, d5);
+bool cumple4 = d1 == 5 && d2 == -3 && d3 == 3.75 && d4 == 3.75 && d5 == 6.0;
+double ganado4 = 0.0;
+if (cumple4) {
+    ganado4 = 3.0;
+    puntos = puntos + ganado4;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple4, "| Puntos:", ganado4, "/ 3");
+
+// 5. Modulo - 2 puntos
+Console.WriteLine("\n--- 5. Modulo ---");
+int m1 = 47 % 7;
+int m2 = (10 + 15) % 6;
+int m3 = 100 % 10;
+Console.WriteLine("Esperado 5 1 0:", m1, m2, m3);
+bool cumple5 = m1 == 5 && m2 == 1 && m3 == 0;
+double ganado5 = 0.0;
+if (cumple5) {
+    ganado5 = 2.0;
+    puntos = puntos + ganado5;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple5, "| Puntos:", ganado5, "/ 2");
+
+// 6. Negacion unaria - 2 puntos
+Console.WriteLine("\n--- 6. Negacion unaria ---");
+int n1 = -(5 + 4);
+double n2 = -(2.5 * 2);
+int n3 = -(-(-6));
+int n4 = -n1 + 1;
+Console.WriteLine("Esperado -9 -5.0 -6 10:", n1, n2, n3, n4);
+bool cumple6 = n1 == -9 && n2 == -5.0 && n3 == -6 && n4 == 10;
+double ganado6 = 0.0;
+if (cumple6) {
+    ganado6 = 2.0;
+    puntos = puntos + ganado6;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple6, "| Puntos:", ganado6, "/ 2");
+
+// 7. Asignacion compuesta (+=, -=) - 3 puntos
+Console.WriteLine("\n--- 7. Asignacion compuesta (+=, -=) ---");
+int ac1 = 20;
+ac1 += 3 * 5;
+ac1 -= 10 / 2;
+double ac2 = 10.0;
+ac2 += 5;
+ac2 -= 2.5 * 2;
+string ac3 = "C#";
+ac3 += "Lite";
+ac3 += " 2026";
+Console.WriteLine("Esperado 30 10.0 C#Lite 2026:", ac1, ac2, ac3);
+bool cumple7 = ac1 == 30 && ac2 == 10.0 && ac3 == "C#Lite 2026";
+double ganado7 = 0.0;
+if (cumple7) {
+    ganado7 = 3.0;
+    puntos = puntos + ganado7;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple7, "| Puntos:", ganado7, "/ 3");
+
+// 8. Igualdad y desigualdad - 3 puntos
+Console.WriteLine("\n--- 8. Igualdad y desigualdad ---");
+bool eq1 = (2 + 3) == 5 && (2 * 3) != 5;
+bool eq2 = (1.5 + 2.5) == 4 && (1.5 + 2.5) != 4.5;
+bool eq3 = ("A" + "B") == "AB" && "AB" != "ab";
+bool eq4 = (true == !false) && (false != !false);
+bool eq5 = ('Z' == 'Z') && ('Z' != 'z');
+Console.WriteLine("Esperado cinco true:", eq1, eq2, eq3, eq4, eq5);
+bool cumple8 = eq1 && eq2 && eq3 && eq4 && eq5;
+double ganado8 = 0.0;
+if (cumple8) {
+    ganado8 = 3.0;
+    puntos = puntos + ganado8;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple8, "| Puntos:", ganado8, "/ 3");
+
+// 9. Operadores relacionales - 3 puntos
+Console.WriteLine("\n--- 9. Operadores relacionales ---");
+bool r1 = (10 > 5) && (5 < 10) && (10 >= 10) && (10 <= 10);
+bool r2 = (7 < 7.5) && (7.5 > 7) && (8.0 >= 8) && (8 <= 8.0);
+bool r3 = ('0' < '9') && ('A' < 'a') && ('z' >= 'a');
+bool r4 = !(5 > 5) && !(5 < 5) && !(4 >= 5) && !(6 <= 5);
+Console.WriteLine("Esperado cuatro true:", r1, r2, r3, r4);
+bool cumple9 = r1 && r2 && r3 && r4;
+double ganado9 = 0.0;
+if (cumple9) {
+    ganado9 = 3.0;
+    puntos = puntos + ganado9;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple9, "| Puntos:", ganado9, "/ 3");
+
+// 10. Operadores logicos - 3 puntos
+Console.WriteLine("\n--- 10. Operadores logicos ---");
+bool l1 = (5 > 2 && 3 < 4) && !(5 > 2 && 3 > 4);
+bool l2 = (10 == 20 || 3 == 3) && !(10 == 20 || 3 == 4);
+bool l3 = !((false || false) && true) && !!true;
+Console.WriteLine("Esperado true true true:", l1, l2, l3);
+bool cumple10 = l1 && l2 && l3;
+double ganado10 = 0.0;
+if (cumple10) {
+    ganado10 = 3.0;
+    puntos = puntos + ganado10;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple10, "| Puntos:", ganado10, "/ 3");
+
+// 11. Agrupacion, precedencia y asociatividad - 2 puntos
+Console.WriteLine("\n--- 11. Agrupacion, precedencia y asociatividad ---");
+int p1 = 100 / 10 / 2;
+int p2 = 2 + 3 * 4 - 10 / 2;
+int p3 = ((2 + 3) * (4 - 1)) % 7;
+double p4 = 10 + 5 * 2.0 - 4 / 2;
+bool p5 = 3 + 4 > 6 && 2 * 3 == 6 || false;
+bool p6 = !(true || false) || (false && true || true);
+Console.WriteLine("Esperado 5 9 1 18.0 true true:", p1, p2, p3, p4, p5, p6);
+bool cumple11 = p1 == 5 && p2 == 9 && p3 == 1 && p4 == 18.0 && p5 && p6;
+double ganado11 = 0.0;
+if (cumple11) {
+    ganado11 = 2.0;
+    puntos = puntos + ganado11;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple11, "| Puntos:", ganado11, "/ 2");
+
+Console.WriteLine("\n========================================");
+Console.WriteLine("RESUMEN INTERMEDIO 2");
+Console.WriteLine("Criterio | Maximo | Obtenido");
+Console.WriteLine("Suma y concatenacion | 4 |", ganado1);
+Console.WriteLine("Resta | 2 |", ganado2);
+Console.WriteLine("Multiplicacion | 3 |", ganado3);
+Console.WriteLine("Division entera y decimal | 3 |", ganado4);
+Console.WriteLine("Modulo | 2 |", ganado5);
+Console.WriteLine("Negacion unaria | 2 |", ganado6);
+Console.WriteLine("Asignacion compuesta (+=, -=) | 3 |", ganado7);
+Console.WriteLine("Igualdad y desigualdad | 3 |", ganado8);
+Console.WriteLine("Operadores relacionales | 3 |", ganado9);
+Console.WriteLine("Operadores logicos | 3 |", ganado10);
+Console.WriteLine("Agrupacion, precedencia y asociatividad | 2 |", ganado11);
+Console.WriteLine("Criterios aprobados:", aprobadas, "/ 11");
+Console.WriteLine("TOTAL AUTOMATICO:", puntos, "/ 30");
+Console.WriteLine("FIN_INTERMEDIO_2");

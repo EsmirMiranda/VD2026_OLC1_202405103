@@ -10,10 +10,10 @@ public class sym {
   /* terminals */
   public static final int R_WHILE = 23;
   public static final int R_IN = 25;
-  public static final int PAR_DER = 54;
+  public static final int PAR_DER = 55;
   public static final int R_ELSE = 18;
   public static final int R_FOREACH = 24;
-  public static final int POR = 49;
+  public static final int POR = 50;
   public static final int R_NEW = 30;
   public static final int R_LIST = 31;
   public static final int R_IF = 17;
@@ -21,57 +21,58 @@ public class sym {
   public static final int ENTERO = 2;
   public static final int R_FALSE = 15;
   public static final int R_DEFAULT = 21;
-  public static final int DIFERENTE = 39;
-  public static final int DOS_PUNTOS = 62;
-  public static final int COR_DER = 58;
+  public static final int DIFERENTE = 40;
+  public static final int DOS_PUNTOS = 63;
+  public static final int COR_DER = 59;
   public static final int R_WRITELINE = 33;
   public static final int R_SWITCH = 19;
-  public static final int LLAVE_IZQ = 55;
-  public static final int NOT = 46;
-  public static final int AND = 44;
+  public static final int LLAVE_IZQ = 56;
+  public static final int NOT = 47;
+  public static final int AND = 45;
   public static final int CARACTER = 5;
   public static final int R_CONSOLE = 32;
-  public static final int OR = 45;
-  public static final int DIV = 50;
-  public static final int INCREMENTO = 36;
+  public static final int OR = 46;
+  public static final int DIV = 51;
+  public static final int INCREMENTO = 37;
   public static final int R_CHAR = 11;
-  public static final int UMENOS = 63;
-  public static final int MAS_IGUAL = 34;
-  public static final int IGUAL_IGUAL = 38;
+  public static final int UMENOS = 64;
+  public static final int MAS_IGUAL = 35;
+  public static final int IGUAL_IGUAL = 39;
   public static final int ID = 6;
   public static final int R_STRING = 9;
   public static final int EOF = 0;
   public static final int R_CASE = 20;
   public static final int DECIMAL = 3;
   public static final int R_VAR = 13;
-  public static final int DECREMENTO = 37;
+  public static final int DECREMENTO = 38;
   public static final int error = 1;
-  public static final int COMA = 60;
+  public static final int COMA = 61;
   public static final int CADENA = 4;
-  public static final int MENOS = 48;
-  public static final int MENOR = 42;
-  public static final int MOD = 51;
-  public static final int PAR_IZQ = 53;
+  public static final int MENOS = 49;
+  public static final int MENOR = 43;
+  public static final int MOD = 52;
+  public static final int PAR_IZQ = 54;
   public static final int R_CLASS = 29;
-  public static final int ASIGNACION = 52;
-  public static final int MAYOR = 43;
+  public static final int ASIGNACION = 53;
+  public static final int MAYOR = 44;
   public static final int R_CONTINUE = 27;
   public static final int R_BOOL = 10;
-  public static final int PUNTO = 61;
-  public static final int LLAVE_DER = 56;
+  public static final int PUNTO = 62;
+  public static final int LLAVE_DER = 57;
   public static final int R_INT = 7;
-  public static final int MAYOR_IGUAL = 41;
-  public static final int COR_IZQ = 57;
+  public static final int MAYOR_IGUAL = 42;
+  public static final int COR_IZQ = 58;
   public static final int R_FOR = 22;
   public static final int R_DOUBLE = 8;
   public static final int R_BREAK = 26;
   public static final int R_TRUE = 14;
-  public static final int MENOR_IGUAL = 40;
+  public static final int R_AUTORIA = 34;
+  public static final int MENOR_IGUAL = 41;
   public static final int R_NULL = 16;
-  public static final int MENOS_IGUAL = 35;
+  public static final int MENOS_IGUAL = 36;
   public static final int R_VOID = 12;
-  public static final int PYC = 59;
-  public static final int MAS = 47;
+  public static final int PYC = 60;
+  public static final int MAS = 48;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -107,6 +108,7 @@ public class sym {
   "R_LIST",
   "R_CONSOLE",
   "R_WRITELINE",
+  "R_AUTORIA",
   "MAS_IGUAL",
   "MENOS_IGUAL",
   "INCREMENTO",

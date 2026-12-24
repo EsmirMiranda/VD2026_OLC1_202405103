@@ -1,0 +1,194 @@
+/* C#Lite - FASE 1 - ARCHIVO FACIL 2
+   Calificacion automatica por criterio (mayor complejidad).
+   Los casos invalidos se revisan por separado. */
+double puntos = 0.0;
+int aprobadas = 0;
+Console.WriteLine("===== ARCHIVO FACIL 2 =====");
+
+// 1. Comentarios simples y multilinea - 1 puntos
+Console.WriteLine("\n--- 1. Comentarios simples y multilinea ---");
+int baseCom = 15; // comentario al final de linea
+/* comentario multilinea
+   baseCom = 999;
+   // comentario simple dentro de multilinea
+   Console.WriteLine("ESTO NO DEBE IMPRIMIRSE");
+*/
+int extraCom = /* comentario en medio? no, debajo */ 5;
+// baseCom = 0;
+int totalCom = baseCom + extraCom; // esperado 20
+Console.WriteLine("Esperado 20:", totalCom);
+bool cumple1 = baseCom == 15 && extraCom == 5 && totalCom == 20;
+double ganado1 = 0.0;
+if (cumple1) {
+    ganado1 = 1.0;
+    puntos = puntos + ganado1;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple1, "| Puntos:", ganado1, "/ 1");
+
+// 2. Identificadores y Case Sensitive - 1.5 puntos
+Console.WriteLine("\n--- 2. Identificadores y Case Sensitive ---");
+int _Var_1 = 10;
+int _var_1 = 20;
+int _VAR_1 = 30;
+int SumaTotal2 = _Var_1 + _var_1;
+int sumatotal2 = _VAR_1 + 5;
+int __guion_bajo_99 = 99;
+Console.WriteLine("Esperado 10 20 30 30 35 99:", _Var_1, _var_1, _VAR_1, SumaTotal2, sumatotal2, __guion_bajo_99);
+bool cumple2 = _Var_1 == 10 && _var_1 == 20 && _VAR_1 == 30 && SumaTotal2 == 30 && sumatotal2 == 35 && __guion_bajo_99 == 99;
+double ganado2 = 0.0;
+if (cumple2) {
+    ganado2 = 1.5;
+    puntos = puntos + ganado2;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple2, "| Puntos:", ganado2, "/ 1.5");
+
+// 3. Tipos de datos primitivos - 1.5 puntos
+Console.WriteLine("\n--- 3. Tipos de datos primitivos ---");
+int pEnt = -45;
+double pDec = 3.1415;
+string pTxt = "Compiladores_2026";
+bool pBool1 = true;
+bool pBool2 = false;
+char pChar1 = 'k';
+char pChar2 = '9';
+Console.WriteLine("Esperado -45 3.1415 Compiladores_2026 true false k 9:", pEnt, pDec, pTxt, pBool1, pBool2, pChar1, pChar2);
+bool cumple3 = pEnt == -45 && pDec == 3.1415 && pTxt == "Compiladores_2026" && pBool1 == true && pBool2 == false && pChar1 == 'k' && pChar2 == '9';
+double ganado3 = 0.0;
+if (cumple3) {
+    ganado3 = 1.5;
+    puntos = puntos + ganado3;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple3, "| Puntos:", ganado3, "/ 1.5");
+
+// 4. Valores por defecto - 2 puntos
+Console.WriteLine("\n--- 4. Valores por defecto ---");
+int dInt1;
+int dInt2;
+double dDbl;
+string dStr;
+bool dBool;
+char dChar1;
+char dChar2;
+dInt2 = dInt1 + 4;
+string dStrConcat = dStr + "ok";
+Console.WriteLine("Esperado 0 4 0.0 ok false:", dInt1, dInt2, dDbl, dStrConcat, dBool);
+bool cumple4 = dInt1 == 0 && dInt2 == 4 && dDbl == 0.0 && dStr == "" && dStrConcat == "ok" && dBool == false && dChar1 == dChar2 && dChar1 < ' ';
+double ganado4 = 0.0;
+if (cumple4) {
+    ganado4 = 2.0;
+    puntos = puntos + ganado4;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple4, "| Puntos:", ganado4, "/ 2");
+
+// 5. Declaracion explicita de variables - 2 puntos
+Console.WriteLine("\n--- 5. Declaracion explicita de variables ---");
+int expInt = 10 + 5 * 2;
+double expDouble = 10 + 2.5;
+string expString = "Fase" + " " + "Uno";
+bool expBool = (expInt == 20) && (expDouble > 12.0);
+char expChar = 'M';
+Console.WriteLine("Esperado 20 12.5 Fase Uno true M:", expInt, expDouble, expString, expBool, expChar);
+bool cumple5 = expInt == 20 && expDouble == 12.5 && expString == "Fase Uno" && expBool && expChar == 'M';
+double ganado5 = 0.0;
+if (cumple5) {
+    ganado5 = 2.0;
+    puntos = puntos + ganado5;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple5, "| Puntos:", ganado5, "/ 2");
+
+// 6. Declaracion implicita (var) - 2 puntos
+Console.WriteLine("\n--- 6. Declaracion implicita (var) ---");
+var vInt = 100 / 4;
+var vDouble = 5 + 3.75;
+var vString = "OLC1" + "-" + "VD";
+var vBool = (vInt == 25) || false;
+var vChar = '#';
+Console.WriteLine("Esperado 25 8.75 OLC1-VD true #:", vInt, vDouble, vString, vBool, vChar);
+bool cumple6 = vInt == 25 && vDouble == 8.75 && vString == "OLC1-VD" && vBool == true && vChar == '#';
+double ganado6 = 0.0;
+if (cumple6) {
+    ganado6 = 2.0;
+    puntos = puntos + ganado6;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple6, "| Puntos:", ganado6, "/ 2");
+
+// 7. Asignacion, reasignacion y tipos estaticos - 2 puntos
+Console.WriteLine("\n--- 7. Asignacion, reasignacion y tipos estaticos ---");
+int acum;
+acum = 3;
+acum = acum * 4;
+int paso1 = acum;
+acum = acum - 2;
+double mixto = 7;
+int enteroFuente = 14;
+mixto = enteroFuente;
+var inferido = "Inicial";
+inferido = inferido + "->Final";
+// Prueba negativa separada: inferido = 123;
+Console.WriteLine("Esperado 12 10 14.0 Inicial->Final:", paso1, acum, mixto, inferido);
+bool cumple7 = paso1 == 12 && acum == 10 && mixto == 14.0 && inferido == "Inicial->Final";
+double ganado7 = 0.0;
+if (cumple7) {
+    ganado7 = 2.0;
+    puntos = puntos + ganado7;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple7, "| Puntos:", ganado7, "/ 2");
+
+// 8. Console.WriteLine() - 1.5 puntos
+Console.WriteLine("\n--- 8. Console.WriteLine() ---");
+Console.WriteLine("LINEA_UNO");
+Console.WriteLine();
+Console.WriteLine("VALORES:", 100, -3.5, false, 'X', "FIN");
+bool cumple8 = true;
+double ganado8 = 0.0;
+if (cumple8) {
+    ganado8 = 1.5;
+    puntos = puntos + ganado8;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple8, "| Puntos:", ganado8, "/ 1.5");
+
+// 9. Secuencias de escape - 1.5 puntos
+Console.WriteLine("\n--- 9. Secuencias de escape ---");
+string escSalto = "L1\nL2";
+string escTab = "C1\tC2";
+string escComillaD = "\"CSharpLite\"";
+string escBarra = "D:\\Proyectos\\OLC1";
+string escRetorno = "X\rY";
+string escComillaS = "\'dato\'";
+char chComilla = '\'';
+char chBarra = '\\';
+char chSalto = '\n';
+Console.WriteLine(escSalto, escTab, escComillaD, escBarra);
+Console.WriteLine(escRetorno, escComillaS, chComilla, chBarra);
+bool cumple9 = escSalto == "L1" + "\n" + "L2" && escTab == "C1" + "\t" + "C2" && chComilla == '\'' && chBarra == '\\' && chSalto == '\n';
+double ganado9 = 0.0;
+if (cumple9) {
+    ganado9 = 1.5;
+    puntos = puntos + ganado9;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple9, "| Puntos:", ganado9, "/ 1.5");
+
+Console.WriteLine("\n========================================");
+Console.WriteLine("RESUMEN FACIL 2");
+Console.WriteLine("Criterio | Maximo | Obtenido");
+Console.WriteLine("Comentarios simples y multilinea | 1 |", ganado1);
+Console.WriteLine("Identificadores y Case Sensitive | 1.5 |", ganado2);
+Console.WriteLine("Tipos de datos primitivos | 1.5 |", ganado3);
+Console.WriteLine("Valores por defecto | 2 |", ganado4);
+Console.WriteLine("Declaracion explicita de variables | 2 |", ganado5);
+Console.WriteLine("Declaracion implicita (var) | 2 |", ganado6);
+Console.WriteLine("Asignacion, reasignacion y tipos estaticos | 2 |", ganado7);
+Console.WriteLine("Console.WriteLine() | 1.5 |", ganado8);
+Console.WriteLine("Secuencias de escape | 1.5 |", ganado9);
+Console.WriteLine("Criterios aprobados:", aprobadas, "/ 9");
+Console.WriteLine("TOTAL AUTOMATICO:", puntos, "/ 15");
+Console.WriteLine("FIN_FACIL_2");

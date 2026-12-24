@@ -1,0 +1,8 @@
+/* C#Lite - FASE 1 - ARCHIVO FACIL
+   Calificacion automatica por criterio.
+   Los casos invalidos se revisan por separado. */
+
+imprimir("===== ARCHIVO FACIL =====");
+
+
+imprimir("FIN_FACIL");
