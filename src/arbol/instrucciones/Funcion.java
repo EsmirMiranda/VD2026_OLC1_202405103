@@ -99,7 +99,8 @@ public class Funcion extends Instruccion {
             env.declarar(s);
             ctx.registrarSimbolo(s);
         }
-        Object r = cuerpo.ejecutar(env);
+        // El cuerpo comparte ámbito con los parámetros: una variable local no puede repetir su nombre.
+        Object r = Bloque.ejecutarLista(cuerpo.instrucciones, env);
         if (r instanceof Retorno) {
             Retorno ret = (Retorno) r;
             if (retorno.base == TipoDato.VOID) {
