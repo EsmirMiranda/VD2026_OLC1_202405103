@@ -1,0 +1,108 @@
+/* C#Lite - FASE 2 - Requisitos del enunciado (sección 3.4).
+   Debe terminar sin errores. */
+
+class Persona {
+    string Nombre;
+    int Edad;
+    bool EsEstudiante;
+
+    void ActualizarDatos(string nuevoNombre, int nuevaEdad, bool esEstudiante) {
+        Nombre = nuevoNombre;
+        Edad = nuevaEdad;
+        EsEstudiante = esEstudiante;
+    }
+
+    int DobleEdad() {
+        return Edad * 2;
+    }
+}
+
+class Nodo {
+    int valor;
+    Nodo siguiente;
+}
+
+int Sumar(int a, int b) {
+    return a + b;
+}
+
+string NombreDia(int dia) {
+    switch (dia) {
+        case 1:
+            return "lunes";
+        case 2:
+            return "martes";
+        default:
+            return "otro";
+    }
+}
+
+int Buscar(List<int> lista, int valor) {
+    int i = 0;
+    foreach (int x in lista) {
+        if (x == valor) {
+            return i;
+        }
+        i++;
+    }
+    return -1;
+}
+
+List<int> AgregarElemento(List<int> lista, int valor) {
+    lista.Add(valor);
+    return lista;
+}
+
+void Main() {
+    Console.WriteLine("--- switch y return ---");
+    int numero = 2;
+    switch (numero) {
+        case 1:
+            Console.WriteLine("Uno");
+            break;
+        case 2:
+            Console.WriteLine("Dos"); // Dos
+            break;
+        default:
+            Console.WriteLine("Número inválido");
+            break;
+    }
+    Console.WriteLine(NombreDia(1), NombreDia(9)); // lunes otro
+
+    Console.WriteLine("--- listas y foreach ---");
+    var numeros = new List<int>() {10, 20, 30};
+    numeros.Add(40);
+    numeros[0] = 15;
+    Console.WriteLine(numeros, numeros.Count); // [15, 20, 30, 40] 4
+    Console.WriteLine(numeros.IndexOf(30), numeros.IndexOf(100)); // 2 -1
+    int indice = 0;
+    foreach (int valor in numeros) {
+        Console.WriteLine("índice:", indice, "valor:", valor);
+        indice++;
+    }
+    List<string> palabras = new List<string>() {"hola", "mundo", "C#Lite"};
+    Console.WriteLine(string.Join(" ", palabras)); // hola mundo C#Lite
+
+    Console.WriteLine("--- matrices ---");
+    var matriz = new List<List<int>>() {
+        new List<int>() {1, 2, 3},
+        new List<int>() {4, 5}
+    };
+    matriz[0][1] = 7;
+    matriz.Add(new List<int>() {8});
+    Console.WriteLine(matriz, matriz[0][1]); // [[1, 7, 3], [4, 5], [8]] 7
+
+    Console.WriteLine("--- clases ---");
+    Persona p = new Persona() {Nombre = "Alice", Edad = 25, EsEstudiante = false};
+    p.ActualizarDatos("Bob", 30, true);
+    Console.WriteLine(p, p.DobleEdad()); // Persona{Nombre: Bob, Edad: 30, EsEstudiante: true} 60
+    Nodo n = new Nodo() {valor = 1};
+    n.siguiente = n;
+    Console.WriteLine(n); // Nodo{valor: 1, siguiente: Nodo{...}}
+
+    Console.WriteLine("--- funciones ---");
+    Console.WriteLine(Sumar(5, 10), Buscar(numeros, 30)); // 15 2
+    Console.WriteLine(AgregarElemento(numeros, 50)); // [15, 20, 30, 40, 50]
+
+    autoria("autoria también imprime:", 10, true, 'A'); // autoria también imprime: 10 true A
+}
