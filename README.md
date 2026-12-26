@@ -12,7 +12,8 @@ El intérprete:
 
 1. Hace el análisis léxico y registra los tokens y errores léxicos.
 2. Hace el análisis sintáctico, construye el Árbol de Sintaxis Abstracta (AST) y se recupera de errores.
-3. Recorre el AST, valida las reglas semánticas (tipos, ámbitos, declaraciones) y ejecuta el programa.
+3. Recorre el AST, valida las reglas semánticas (tipos, ámbitos, declaraciones) de todo el código,
+   aunque no se use, y ejecuta el programa.
 4. Genera los reportes de errores, tokens, tabla de símbolos y AST.
 
 ### Funcionalidades implementadas
@@ -29,9 +30,16 @@ El intérprete:
 | `Console.WriteLine`, `int.Parse`, `double.Parse`, `GetType()` | ✔ |
 | Reporte de errores y tabla de tokens | ✔ |
 
-También quedan funcionando, adelantando la Fase 2: `switch`, `foreach`, listas `List<T>` (`Add`, `Count`,
-`IndexOf`, acceso por índice, listas anidadas), `string.Join`, clases con atributos y métodos, tabla de
-símbolos y reporte de AST.
+| Fase 2 | Estado |
+|---|---|
+| `switch - case`, `foreach`, `return` | ✔ |
+| Listas `List<T>`: creación, `Add`, `Count`, `IndexOf`, `string.Join`, acceso por índice | ✔ |
+| Listas multidimensionales | ✔ |
+| Clases con atributos y métodos | ✔ |
+| Funciones y parámetros | ✔ |
+| Reporte de tabla de símbolos y reporte de AST | ✔ |
+
+Además, `autoria(...)` es una palabra reservada que imprime igual que `Console.WriteLine(...)`.
 
 ## Requisitos
 
@@ -50,8 +58,8 @@ ejecutar.bat     :: abre el IDE
 O directamente:
 
 ```bat
-java -jar CSharpLite.jar                         :: abre el IDE
-java -jar CSharpLite.jar pruebas\04_control.csl  :: ejecuta un archivo en la terminal
+java -jar CSharpLite.jar                               :: abre el IDE
+java -jar CSharpLite.jar pruebas\fase2_requisitos.csl  :: ejecuta un archivo en la terminal
 ```
 
 Si se modifica `Lexer.jflex` o `Parser.cup`, hay que regenerar los analizadores con `generar.bat` y

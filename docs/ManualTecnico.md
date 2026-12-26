@@ -27,9 +27,9 @@ profunda; un desbordamiento de pila se reporta como error semántico.
 |---|---|
 | `analizadores` | `Lexer.jflex`, `Parser.cup` y los archivos generados. |
 | `arbol` | Clases base del AST: `Nodo`, `Instruccion`, `Expresion`, `Programa`, `NodoAst` (para el reporte), `Senal` (break/continue) y `Retorno`. |
-| `arbol.expresiones` | `Literal`, `Identificador`, `Operacion`, `Unaria`, `Llamada`, `Imprimir` (Console.WriteLine), `FuncionNativa` (int.Parse, double.Parse, string.Join), `LlamadaMetodo`, `AccesoAtributo`, `AccesoIndice`, `NuevaLista`, `NuevoObjeto`. |
+| `arbol.expresiones` | `Literal`, `Identificador`, `Operacion`, `Unaria`, `Llamada`, `Imprimir` (Console.WriteLine y autoria), `FuncionNativa` (int.Parse, double.Parse, string.Join), `LlamadaMetodo`, `AccesoAtributo`, `AccesoIndice`, `NuevaLista`, `NuevoObjeto`. |
 | `arbol.instrucciones` | `Declaracion`, `Asignacion`, `SentenciaExpresion`, `Bloque`, `If`, `While`, `For`, `Foreach`, `Switch`/`Caso`, `Transferencia` (break, continue, return), `Funcion`, `Parametro`, `Clase`. |
-| `entorno` | `Tipo`/`TipoDato`, `Valor`, `Simbolo`, `Entorno` (ámbito), `Contexto` (estado global), `Instancia`, `Tipos` (compatibilidad), `Formato` (impresión). |
+| `entorno` | `Tipo`/`TipoDato`, `Valor`, `Simbolo`, `Entorno` (ámbito), `Ambito` (ámbito del análisis previo, solo con tipos), `Contexto` (estado global), `Instancia`, `Tipos` (compatibilidad), `Formato` (impresión). |
 | `errores` | `ErrorCompi` (error reportado), `ErrorSemantico` (excepción del intérprete), `AbortarEjecucion`. |
 | `reportes` | `Token` y `GeneradorReportes` (HTML). |
 | `gui` | `Main`, `VentanaPrincipal`, `PestanaEditor`, `NumerosLinea`. |
@@ -41,7 +41,8 @@ profunda; un desbordamiento de pila se reporta como error semántico.
 - Los símbolos se crean con `new Symbol(tipo, linea, columna, valor)`, de modo que `left` es la línea y
   `right` la columna.
 - Palabras reservadas (case sensitive): `int double string bool char void var true false null if else
-  switch case default for while foreach in break continue return class new List Console WriteLine`.
+  switch case default for while foreach in break continue return class new List Console WriteLine
+  autoria`.
 - Expresiones regulares principales:
 
 | Token | Expresión |
@@ -96,8 +97,10 @@ profunda; un desbordamiento de pila se reporta como error semántico.
 `Programa.ejecutar`:
 
 1. Registra las clases y luego las funciones (valida nombres repetidos).
-2. Ejecuta en orden las instrucciones globales (declaraciones y sentencias).
-3. Si existe `Main`, valida que sea `void` sin parámetros y la invoca.
+2. Hace el análisis semántico previo: llama a `verificar(Ambito)` en todos los nodos, incluidas las
+   funciones y clases que nunca se usan.
+3. Ejecuta en orden las instrucciones globales (declaraciones y sentencias).
+4. Si existe `Main`, valida que sea `void` sin parámetros y la invoca.
 
 Cada `Instruccion.ejecutar` devuelve `null` o una señal: `Senal.BREAK`, `Senal.CONTINUE` o un `Retorno`.
 Los ciclos consumen `BREAK`/`CONTINUE`, el `switch` consume `BREAK` y `Funcion.invocar` consume el `Retorno`
@@ -106,6 +109,19 @@ y valida su tipo.
 Los errores semánticos se lanzan como `ErrorSemantico`. `Bloque.ejecutarLista` los captura por sentencia,
 los registra en el contexto (y en la consola) y sigue con la siguiente sentencia. Si se superan 500 errores
 la ejecución se detiene. Los ciclos tienen un límite de 10 millones de iteraciones para detectar ciclos infinitos.
+
+### Análisis semántico previo
+
+`Expresion.verificar` devuelve el tipo de la expresión sin ejecutarla e `Instruccion.verificar` revisa la
+sentencia. `Ambito` funciona como `Entorno`, pero guarda tipos en lugar de valores. Si un tipo no se puede
+determinar por un error ya reportado se usa `Tipo.DESCONOCIDO`, que evita errores en cascada.
+
+`Instruccion.termina` indica si una sentencia nunca deja continuar con la siguiente. Se usa para exigir que
+cada `case` acabe en `break` o `return` y que una función con tipo retorne un valor en todos sus caminos.
+
+Los errores previos se registran con `Contexto.errorPrevio`. Si el mismo error vuelve a ocurrir al ejecutar,
+`Contexto.error` no lo repite. Los que dependen de valores (división entre cero, índice fuera de rango,
+referencias null) solo se detectan al ejecutar.
 
 ### Reglas semánticas principales
 
@@ -120,7 +136,10 @@ la ejecución se detiene. Los ciclos tienen un límite de 10 millones de iteraci
 | Asignación con tipo incompatible | `Tipos.convertir` |
 | Condición no booleana | `Condiciones.evaluar` |
 | break/continue/return fuera de lugar | `Transferencia` |
-| Cantidad y tipo de argumentos, retorno obligatorio | `Funcion.invocar` |
+| Cantidad y tipo de argumentos | `Funcion.verificarLlamada`, `Funcion.invocar` |
+| Retorno en todos los caminos | `Funcion.verificar` |
+| Variable local con el nombre de un parámetro | `Declaracion` (comparten ámbito) |
+| `case` literal, sin repetir y terminado en break o return | `Switch.verificar` |
 | Índice fuera de rango | `AccesoIndice.obtenerIndice` |
 
 ## 9. Reportes

@@ -12,7 +12,7 @@ Los archivos fuente de la gramática son `src/analizadores/Lexer.jflex` (léxico
 | `CADENA` | texto entre comillas dobles con escapes |
 | `CARACTER` | un carácter entre comillas simples |
 | `ID` | `[a-zA-Z_][a-zA-Z0-9_]*` |
-| Palabras reservadas | `int double string bool char void var true false null if else switch case default for while foreach in break continue return class new List Console WriteLine` |
+| Palabras reservadas | `int double string bool char void var true false null if else switch case default for while foreach in break continue return class new List Console WriteLine autoria` |
 | Operadores | `+ - * / % += -= ++ -- == != < > <= >= && \|\| ! =` |
 | Signos | `( ) { } [ ] ; , . :` |
 
@@ -126,6 +126,7 @@ Los accesos `()`, `[]` y `.` tienen la mayor precedencia porque se resuelven en 
                   | "true" | "false" | "null"
                   | "(" <expresion> ")"
                   | "Console" "." "WriteLine" "(" <argumentos> ")"
+                  | "autoria" "(" <argumentos> ")"
                   | <nativo> "." ID "(" <argumentos> ")"
                   | "new" "List" "<" <tipo> ">" "(" ")"
                   | "new" "List" "<" <tipo> ">" "(" ")" "{" <argumentos> "}"
