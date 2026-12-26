@@ -2,7 +2,9 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
+import entorno.Tipo;
 import entorno.TipoDato;
 import entorno.Valor;
 import errores.ErrorSemantico;
@@ -51,6 +53,23 @@ public class AccesoIndice extends Expresion {
     public Valor evaluar(Entorno env) {
         List<Valor> l = obtenerLista(lista.evaluar(env));
         return l.get(obtenerIndice(env, l));
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Tipo l = lista.verificar(amb);
+        Tipo i = indice.verificar(amb);
+        if (l.base == TipoDato.VOID || l.base == TipoDato.NULL) {
+            throw new ErrorSemantico("No se puede acceder por índice a un valor null", linea, columna);
+        }
+        if (l.base != TipoDato.LIST && !l.esDesconocido()) {
+            throw new ErrorSemantico("El tipo '" + l + "' no permite acceso por índice", linea, columna);
+        }
+        if (i.base != TipoDato.INT && !i.esDesconocido()) {
+            throw new ErrorSemantico("El índice de una lista debe ser de tipo int y se recibió '" + i + "'",
+                    linea, columna);
+        }
+        return l.esDesconocido() ? l : l.elemento;
     }
 
     @Override

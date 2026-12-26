@@ -2,8 +2,10 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Simbolo;
+import entorno.Tipo;
 import entorno.Valor;
 import errores.ErrorSemantico;
 
@@ -31,6 +33,15 @@ public class Identificador extends Expresion {
     @Override
     public Valor evaluar(Entorno env) {
         return simbolo(env).valor;
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Tipo t = amb.buscar(id);
+        if (t == null) {
+            throw new ErrorSemantico("La variable '" + id + "' no está definida en este ámbito", linea, columna);
+        }
+        return t;
     }
 
     @Override

@@ -1,6 +1,8 @@
 package arbol;
 
+import entorno.Ambito;
 import entorno.Entorno;
+import entorno.Tipo;
 import entorno.Valor;
 
 /**
@@ -13,4 +15,7 @@ public abstract class Expresion extends Nodo {
     }
 
     public abstract Valor evaluar(Entorno env);
+
+    /** Revisa la expresión sin ejecutarla y devuelve su tipo, o lanza un error semántico. */
+    public abstract Tipo verificar(Ambito amb);
 }

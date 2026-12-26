@@ -3,6 +3,7 @@ package arbol.instrucciones;
 import arbol.Expresion;
 import arbol.Instruccion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 
 /**
@@ -30,6 +31,25 @@ public class If extends Instruccion {
             return sino.ejecutar(env);
         }
         return null;
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        amb.intentar(() -> Condiciones.verificar(condicion, amb, "if"));
+        entonces.verificar(amb);
+        if (sino != null) {
+            sino.verificar(amb);
+        }
+    }
+
+    @Override
+    public boolean termina() {
+        return sino != null && entonces.termina() && sino.termina();
+    }
+
+    @Override
+    public boolean contieneBreak() {
+        return entonces.contieneBreak() || sino != null && sino.contieneBreak();
     }
 
     @Override

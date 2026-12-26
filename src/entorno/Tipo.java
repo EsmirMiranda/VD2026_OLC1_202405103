@@ -16,6 +16,9 @@ public class Tipo {
     public static final Tipo VOID = new Tipo(TipoDato.VOID, null, null);
     public static final Tipo NULL = new Tipo(TipoDato.NULL, null, null);
 
+    /** Tipo que no se pudo determinar por un error ya reportado; es compatible con todo. */
+    public static final Tipo DESCONOCIDO = new Tipo(TipoDato.DESCONOCIDO, null, null);
+
     public final TipoDato base;
     public final Tipo elemento;
     public final String nombreClase;
@@ -32,6 +35,10 @@ public class Tipo {
 
     public static Tipo clase(String nombre) {
         return new Tipo(TipoDato.CLASS, null, nombre);
+    }
+
+    public boolean esDesconocido() {
+        return base == TipoDato.DESCONOCIDO;
     }
 
     public boolean esNumerico() {

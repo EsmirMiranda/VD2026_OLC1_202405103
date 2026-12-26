@@ -7,8 +7,10 @@ import arbol.expresiones.AccesoAtributo;
 import arbol.expresiones.AccesoIndice;
 import arbol.expresiones.Identificador;
 import arbol.expresiones.Operacion;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Simbolo;
+import entorno.Tipo;
 import entorno.Tipos;
 import entorno.Valor;
 import errores.ErrorSemantico;
@@ -71,6 +73,31 @@ public class Asignacion extends Instruccion {
         }
         throw new ErrorSemantico("El lado izquierdo de la asignación no es una variable, atributo ni elemento de lista",
                 linea, columna);
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        Tipo t;
+        String contexto;
+        if (destino instanceof Identificador) {
+            t = destino.verificar(amb);
+            contexto = "la variable '" + ((Identificador) destino).id + "'";
+        } else if (destino instanceof AccesoIndice) {
+            t = destino.verificar(amb);
+            contexto = "un elemento de la lista";
+        } else if (destino instanceof AccesoAtributo) {
+            AccesoAtributo aa = (AccesoAtributo) destino;
+            t = aa.tipoAtributo(aa.objeto.verificar(amb), amb);
+            contexto = "el atributo '" + aa.nombre + "'";
+        } else {
+            throw new ErrorSemantico("El lado izquierdo de la asignación no es una variable, atributo ni elemento de lista",
+                    linea, columna);
+        }
+        Tipo nuevo = valor.verificar(amb);
+        if (!operador.equals("=")) {
+            nuevo = Operacion.tipoResultado(operador.substring(0, 1), t, nuevo, linea, columna);
+        }
+        Tipos.verificar(t, nuevo, contexto, linea, columna);
     }
 
     @Override

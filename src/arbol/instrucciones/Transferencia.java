@@ -5,7 +5,11 @@ import arbol.Instruccion;
 import arbol.NodoAst;
 import arbol.Retorno;
 import arbol.Senal;
+import entorno.Ambito;
 import entorno.Entorno;
+import entorno.Tipo;
+import entorno.TipoDato;
+import entorno.Tipos;
 import entorno.Valor;
 import errores.ErrorSemantico;
 
@@ -46,6 +50,49 @@ public class Transferencia extends Instruccion {
                 Valor v = valor == null ? null : valor.evaluar(env);
                 return new Retorno(v, linea, columna);
         }
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        if (accion == Accion.BREAK) {
+            if (!amb.enCiclo && !amb.enSwitch) {
+                throw new ErrorSemantico("La sentencia break solo puede usarse dentro de un ciclo o un switch",
+                        linea, columna);
+            }
+            return;
+        }
+        if (accion == Accion.CONTINUE) {
+            if (!amb.enCiclo) {
+                throw new ErrorSemantico("La sentencia continue solo puede usarse dentro de un ciclo", linea, columna);
+            }
+            return;
+        }
+        if (amb.funcion == null) {
+            throw new ErrorSemantico("La sentencia return solo puede usarse dentro de una función", linea, columna);
+        }
+        Tipo t = valor == null ? null : valor.verificar(amb);
+        if (amb.tipoRetorno.base == TipoDato.VOID) {
+            if (t != null) {
+                throw new ErrorSemantico("La función void '" + amb.funcion + "' no puede retornar un valor",
+                        linea, columna);
+            }
+            return;
+        }
+        if (t == null) {
+            throw new ErrorSemantico("La función '" + amb.funcion + "' debe retornar un valor de tipo '"
+                    + amb.tipoRetorno + "'", linea, columna);
+        }
+        Tipos.verificar(amb.tipoRetorno, t, "el retorno de '" + amb.funcion + "'", linea, columna);
+    }
+
+    @Override
+    public boolean termina() {
+        return true;
+    }
+
+    @Override
+    public boolean contieneBreak() {
+        return accion == Accion.BREAK;
     }
 
     @Override

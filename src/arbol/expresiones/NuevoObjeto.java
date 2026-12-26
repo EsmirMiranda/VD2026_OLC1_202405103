@@ -3,6 +3,8 @@ package arbol.expresiones;
 import arbol.Expresion;
 import arbol.NodoAst;
 import arbol.instrucciones.Clase;
+import arbol.instrucciones.Parametro;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Instancia;
 import entorno.Simbolo;
@@ -46,6 +48,25 @@ public class NuevoObjeto extends Expresion {
             s.valor = Tipos.convertir(s.tipo, e.evaluar(env), "el atributo '" + nombre + "'", e.linea, e.columna);
         }
         return new Valor(Tipo.clase(clase), ins);
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Clase def = amb.ctx.clases.get(clase);
+        if (def == null) {
+            throw new ErrorSemantico("La clase '" + clase + "' no fue definida", linea, columna);
+        }
+        for (int i = 0; i < atributos.size(); i++) {
+            String nombre = atributos.get(i);
+            Parametro p = def.atributo(nombre);
+            if (p == null) {
+                throw new ErrorSemantico("La clase '" + clase + "' no tiene un atributo llamado '" + nombre + "'",
+                        linea, columna);
+            }
+            Expresion e = valores.get(i);
+            Tipos.verificar(p.tipo, e.verificar(amb), "el atributo '" + nombre + "'", e.linea, e.columna);
+        }
+        return Tipo.clase(clase);
     }
 
     @Override

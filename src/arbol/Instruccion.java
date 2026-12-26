@@ -1,5 +1,6 @@
 package arbol;
 
+import entorno.Ambito;
 import entorno.Entorno;
 
 /**
@@ -14,4 +15,17 @@ public abstract class Instruccion extends Nodo {
     }
 
     public abstract Object ejecutar(Entorno env);
+
+    /** Revisa la sentencia sin ejecutarla y registra o lanza sus errores semánticos. */
+    public abstract void verificar(Ambito amb);
+
+    /** Indica si la sentencia nunca deja continuar con la siguiente (return, break, continue). */
+    public boolean termina() {
+        return false;
+    }
+
+    /** Indica si contiene un break que sale del ciclo o switch que la rodea. */
+    public boolean contieneBreak() {
+        return false;
+    }
 }

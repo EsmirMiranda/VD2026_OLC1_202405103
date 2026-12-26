@@ -5,6 +5,7 @@ import arbol.Instruccion;
 import arbol.NodoAst;
 import arbol.Retorno;
 import arbol.Senal;
+import entorno.Ambito;
 import entorno.Entorno;
 import errores.ErrorSemantico;
 
@@ -44,6 +45,19 @@ public class While extends Instruccion {
             }
         }
         return null;
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        Ambito ciclo = new Ambito(amb);
+        ciclo.enCiclo = true;
+        ciclo.intentar(() -> Condiciones.verificar(condicion, ciclo, "while"));
+        cuerpo.verificar(ciclo);
+    }
+
+    @Override
+    public boolean termina() {
+        return Condiciones.siempreVerdadera(condicion) && !cuerpo.contieneBreak();
     }
 
     @Override
