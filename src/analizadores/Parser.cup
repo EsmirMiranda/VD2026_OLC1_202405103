@@ -309,6 +309,8 @@ primario ::= ID:id                      {: RESULT = new Identificador(id, idleft
            | PAR_IZQ expresion:e PAR_DER {: RESULT = e; :}
            | R_AUTORIA:c PAR_IZQ argumentos:a PAR_DER
              {: RESULT = new Imprimir(a, cleft, cright); :}
+           | R_CONSOLE:c PUNTO R_WRITELINE PAR_IZQ argumentos:a PAR_DER
+             {: RESULT = new Imprimir(a, cleft, cright); :}
            | nativo:t PUNTO ID:id PAR_IZQ argumentos:a PAR_DER
              {: RESULT = new FuncionNativa(t, id, a, idleft, idright); :}
            | R_NEW:n R_LIST MENOR tipo:t MAYOR PAR_IZQ PAR_DER
