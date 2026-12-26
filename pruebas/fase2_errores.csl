@@ -1,0 +1,35 @@
+/* C#Lite - FASE 2 - Errores semánticos.
+   Cada línea marcada con "Error" debe salir una sola vez en el reporte (9 en total). */
+
+class Persona {
+    string Nombre;
+    Fantasma Amigo; // Error: clase no definida
+}
+
+int SinRetorno(int x) { // Error: no retorna en todos sus caminos
+    if (x > 0) {
+        return 1;
+    }
+}
+
+// Nunca se llama, pero también se revisa.
+void NuncaLlamada(int a) {
+    int a = 2;           // Error: repite el nombre del parámetro
+    int b = "texto";     // Error: tipo incompatible
+    noExiste = 1;        // Error: variable no definida
+}
+
+void Main() {
+    int x = 1;
+    switch (x) {
+        case 1:          // Error: falta break
+            Console.WriteLine("Uno");
+        case "dos":      // Error: tipo incompatible con el switch
+            break;
+        case x:          // Error: no es un literal
+            break;
+    }
+    List<int> lista = new List<int>() {1, 2};
+    Console.WriteLine(lista[10]); // Error: índice fuera de rango (al ejecutar)
+    Console.WriteLine("fin");
+}

@@ -2,6 +2,7 @@ package arbol.instrucciones;
 
 import arbol.Instruccion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 import errores.ErrorSemantico;
 import java.util.List;
@@ -39,6 +40,46 @@ public class Bloque extends Instruccion {
             }
         }
         return null;
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        verificarLista(instrucciones, new Ambito(amb));
+    }
+
+    /** Revisa todas las sentencias; un error en una no impide revisar las demás. */
+    public static void verificarLista(List<Instruccion> instrucciones, Ambito amb) {
+        for (Instruccion i : instrucciones) {
+            amb.intentar(() -> i.verificar(amb));
+        }
+    }
+
+    @Override
+    public boolean termina() {
+        return terminaLista(instrucciones);
+    }
+
+    @Override
+    public boolean contieneBreak() {
+        return contieneBreak(instrucciones);
+    }
+
+    static boolean terminaLista(List<Instruccion> instrucciones) {
+        for (Instruccion i : instrucciones) {
+            if (i.termina()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean contieneBreak(List<Instruccion> instrucciones) {
+        for (Instruccion i : instrucciones) {
+            if (i.contieneBreak()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

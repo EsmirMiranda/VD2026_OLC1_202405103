@@ -3,6 +3,7 @@ package arbol.instrucciones;
 import arbol.Instruccion;
 import arbol.NodoAst;
 import arbol.Retorno;
+import entorno.Ambito;
 import entorno.Contexto;
 import entorno.Entorno;
 import entorno.Instancia;
@@ -99,7 +100,8 @@ public class Funcion extends Instruccion {
             env.declarar(s);
             ctx.registrarSimbolo(s);
         }
-        Object r = cuerpo.ejecutar(env);
+        // El cuerpo comparte ámbito con los parámetros: una variable local no puede repetir su nombre.
+        Object r = Bloque.ejecutarLista(cuerpo.instrucciones, env);
         if (r instanceof Retorno) {
             Retorno ret = (Retorno) r;
             if (retorno.base == TipoDato.VOID) {
@@ -120,6 +122,38 @@ public class Funcion extends Instruccion {
                     + retorno + "'", this.linea, this.columna);
         }
         return Valor.VOID;
+    }
+
+    /** Revisa la cantidad y los tipos de los argumentos de una llamada y devuelve el tipo de retorno. */
+    public Tipo verificarLlamada(List<Tipo> argumentos, int linea, int columna) {
+        if (argumentos.size() != parametros.size()) {
+            throw new ErrorSemantico("La función '" + nombreAmbito() + "' espera " + parametros.size()
+                    + " argumento(s) y recibió " + argumentos.size(), linea, columna);
+        }
+        for (int i = 0; i < parametros.size(); i++) {
+            Parametro p = parametros.get(i);
+            Tipos.verificar(p.tipo, argumentos.get(i),
+                    "el parámetro '" + p.id + "' de '" + nombreAmbito() + "'", linea, columna);
+        }
+        return retorno;
+    }
+
+    /** Revisa el cuerpo de la función, aunque nunca se llame. */
+    @Override
+    public void verificar(Ambito amb) {
+        Ambito local = new Ambito(amb);
+        local.funcion = nombreAmbito();
+        local.tipoRetorno = retorno;
+        amb.intentar(() -> amb.ctx.validarTipo(retorno, linea, columna));
+        for (Parametro p : parametros) {
+            amb.intentar(() -> amb.ctx.validarTipo(p.tipo, p.linea, p.columna));
+            local.declarar(p.id, p.tipo);
+        }
+        Bloque.verificarLista(cuerpo.instrucciones, local);
+        if (retorno.base != TipoDato.VOID && !cuerpo.termina()) {
+            amb.ctx.errorPrevio(new ErrorSemantico("La función '" + nombreAmbito()
+                    + "' no retorna un valor de tipo '" + retorno + "' en todos sus caminos", linea, columna));
+        }
     }
 
     @Override

@@ -4,8 +4,10 @@ import arbol.Expresion;
 import arbol.NodoAst;
 import arbol.instrucciones.Clase;
 import arbol.instrucciones.Funcion;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Instancia;
+import entorno.Tipo;
 import entorno.TipoDato;
 import entorno.Tipos;
 import entorno.Valor;
@@ -79,11 +81,57 @@ public class LlamadaMetodo extends Expresion {
         throw new ErrorSemantico("El tipo '" + o.tipo + "' no tiene un método llamado '" + nombre + "'", linea, columna);
     }
 
-    private void verificarCantidad(List<Valor> args, int cantidad) {
+    private void verificarCantidad(List<?> args, int cantidad) {
         if (args.size() != cantidad) {
             throw new ErrorSemantico("El método '" + nombre + "' recibe " + cantidad + " argumento(s) y se enviaron "
                     + args.size(), linea, columna);
         }
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Tipo o = objeto.verificar(amb);
+        List<Tipo> args = Llamada.verificarArgumentos(argumentos, amb);
+        if (o.base == TipoDato.VOID) {
+            throw new ErrorSemantico("No se puede invocar '" + nombre + "' sobre una expresión sin valor", linea, columna);
+        }
+        if (o.base == TipoDato.NULL) {
+            throw new ErrorSemantico("No se puede invocar el método '" + nombre + "' sobre un valor null", linea, columna);
+        }
+        if (nombre.equals("GetType")) {
+            verificarCantidad(args, 0);
+            return Tipo.STRING;
+        }
+        if (o.esDesconocido()) {
+            return Tipo.DESCONOCIDO;
+        }
+        if (o.base == TipoDato.LIST) {
+            switch (nombre) {
+                case "Add":
+                    verificarCantidad(args, 1);
+                    Tipos.verificar(o.elemento, args.get(0), "un elemento de la lista", linea, columna);
+                    return Tipo.VOID;
+                case "IndexOf":
+                    verificarCantidad(args, 1);
+                    Operacion.tipoResultado("==", o.elemento, args.get(0), linea, columna);
+                    return Tipo.INT;
+                default:
+                    throw new ErrorSemantico("Las listas no tienen un método llamado '" + nombre + "'", linea, columna);
+            }
+        }
+        if (o.base == TipoDato.CLASS) {
+            Clase clase = amb.ctx.clases.get(o.nombreClase);
+            if (clase == null) {
+                return Tipo.DESCONOCIDO;
+            }
+            Funcion metodo = clase.metodos.get(nombre);
+            if (metodo == null) {
+                throw new ErrorSemantico("La clase '" + clase.nombre + "' no tiene un método llamado '" + nombre + "'",
+                        linea, columna);
+            }
+            return metodo.verificarLlamada(args, linea, columna);
+        }
+        throw new ErrorSemantico("El tipo '" + o + "' no tiene un método llamado '" + nombre + "'", linea, columna);
     }
 
     @Override

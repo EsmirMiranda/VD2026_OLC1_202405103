@@ -2,7 +2,9 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
+import entorno.Tipo;
 import entorno.Valor;
 
 /**
@@ -22,6 +24,15 @@ public class Literal extends Expresion {
     @Override
     public Valor evaluar(Entorno env) {
         return valor;
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        return valor.tipo;
+    }
+
+    public boolean esVerdadero() {
+        return Boolean.TRUE.equals(valor.valor);
     }
 
     @Override

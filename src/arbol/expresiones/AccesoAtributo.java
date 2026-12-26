@@ -2,9 +2,13 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import arbol.instrucciones.Clase;
+import arbol.instrucciones.Parametro;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Instancia;
 import entorno.Simbolo;
+import entorno.Tipo;
 import entorno.TipoDato;
 import entorno.Valor;
 import errores.ErrorSemantico;
@@ -48,6 +52,38 @@ public class AccesoAtributo extends Expresion {
             return Valor.entero(((List<?>) o.valor).size());
         }
         return atributo(o).valor;
+    }
+
+    /** Tipo del atributo cuando el objeto es de una clase. */
+    public Tipo tipoAtributo(Tipo o, Ambito amb) {
+        if (o.esDesconocido()) {
+            return o;
+        }
+        if (o.base == TipoDato.VOID || o.base == TipoDato.NULL) {
+            throw new ErrorSemantico("No se puede acceder al atributo '" + nombre + "' de un valor null", linea, columna);
+        }
+        if (o.base != TipoDato.CLASS) {
+            throw new ErrorSemantico("El tipo '" + o + "' no tiene un atributo llamado '" + nombre + "'", linea, columna);
+        }
+        Clase clase = amb.ctx.clases.get(o.nombreClase);
+        if (clase == null) {
+            return Tipo.DESCONOCIDO;
+        }
+        Parametro atributo = clase.atributo(nombre);
+        if (atributo == null) {
+            throw new ErrorSemantico("La clase '" + clase.nombre + "' no tiene un atributo llamado '" + nombre + "'",
+                    linea, columna);
+        }
+        return atributo.tipo;
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Tipo o = objeto.verificar(amb);
+        if (o.base == TipoDato.LIST && nombre.equals("Count")) {
+            return Tipo.INT;
+        }
+        return tipoAtributo(o, amb);
     }
 
     @Override

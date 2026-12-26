@@ -2,6 +2,7 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Tipo;
 import entorno.TipoDato;
@@ -95,6 +96,55 @@ public class FuncionNativa extends Expresion {
             sj.add(String.valueOf(v.valor));
         }
         return Valor.cadena(sj.toString());
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        String completo = tipo + "." + nombre;
+        List<Tipo> args = Llamada.verificarArgumentos(argumentos, amb);
+        switch (completo) {
+            case "int.Parse":
+                verificarCadena(args, completo);
+                return Tipo.INT;
+            case "double.Parse":
+                verificarCadena(args, completo);
+                return Tipo.DOUBLE;
+            case "string.Join":
+                verificarUnir(args);
+                return Tipo.STRING;
+            default:
+                throw new ErrorSemantico("La función '" + completo + "' no existe", linea, columna);
+        }
+    }
+
+    private void verificarCadena(List<Tipo> args, String completo) {
+        if (args.size() != 1) {
+            throw new ErrorSemantico(completo + " recibe exactamente 1 argumento y se enviaron " + args.size(),
+                    linea, columna);
+        }
+        Tipo t = args.get(0);
+        if (t.base != TipoDato.STRING && !t.esDesconocido()) {
+            throw new ErrorSemantico(completo + " espera un argumento de tipo string y se recibió '" + t + "'",
+                    linea, columna);
+        }
+    }
+
+    private void verificarUnir(List<Tipo> args) {
+        if (args.size() != 2) {
+            throw new ErrorSemantico("string.Join recibe 2 argumentos (separador y lista)", linea, columna);
+        }
+        Tipo sep = args.get(0);
+        Tipo lista = args.get(1);
+        if (sep.base != TipoDato.STRING && !sep.esDesconocido()) {
+            throw new ErrorSemantico("string.Join: el separador debe ser de tipo string", linea, columna);
+        }
+        if (lista.base == TipoDato.NULL) {
+            throw new ErrorSemantico("string.Join: la lista es null", linea, columna);
+        }
+        if (!lista.equals(Tipo.lista(Tipo.STRING)) && !lista.esDesconocido()) {
+            throw new ErrorSemantico("string.Join solo acepta listas de tipo List<string> y se recibió '" + lista + "'",
+                    linea, columna);
+        }
     }
 
     @Override

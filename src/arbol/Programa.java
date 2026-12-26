@@ -2,6 +2,7 @@ package arbol;
 
 import arbol.instrucciones.Clase;
 import arbol.instrucciones.Funcion;
+import entorno.Ambito;
 import entorno.Contexto;
 import entorno.TipoDato;
 import errores.AbortarEjecucion;
@@ -24,8 +25,9 @@ public class Programa extends Nodo {
     }
 
     /**
-     * Ejecuta el programa: registra clases y funciones, ejecuta las
-     * instrucciones globales en orden y por último invoca void Main().
+     * Ejecuta el programa: registra clases y funciones, revisa la
+     * semántica de todo el código, ejecuta las instrucciones globales en
+     * orden y por último invoca void Main().
      */
     public void ejecutar(Contexto ctx) {
         try {
@@ -39,6 +41,7 @@ public class Programa extends Nodo {
                     registrar(ctx, () -> ((Funcion) i).registrar(ctx));
                 }
             }
+            verificar(ctx);
             for (Instruccion i : instrucciones) {
                 if (i instanceof Clase || i instanceof Funcion) {
                     continue;
@@ -71,6 +74,24 @@ public class Programa extends Nodo {
             ctx.imprimir("Error semántico: desbordamiento de pila, la recursión es demasiado profunda\n");
         } catch (AbortarEjecucion e) {
             ctx.imprimir(e.getMessage() + "\n");
+        }
+    }
+
+    /**
+     * Análisis semántico previo a la ejecución: revisa todo el programa,
+     * incluidas las funciones y clases que nunca se usan.
+     */
+    private void verificar(Contexto ctx) {
+        Ambito global = new Ambito(ctx);
+        for (Instruccion i : instrucciones) {
+            if (!(i instanceof Clase) && !(i instanceof Funcion)) {
+                global.intentar(() -> i.verificar(global));
+            }
+        }
+        for (Instruccion i : instrucciones) {
+            if (i instanceof Clase || i instanceof Funcion) {
+                i.verificar(global);
+            }
         }
     }
 

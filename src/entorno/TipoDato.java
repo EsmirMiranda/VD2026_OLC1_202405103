@@ -12,5 +12,7 @@ public enum TipoDato {
     VOID,
     NULL,
     LIST,
-    CLASS
+    CLASS,
+    /** Solo en el análisis previo: el tipo no se pudo determinar. */
+    DESCONOCIDO
 }

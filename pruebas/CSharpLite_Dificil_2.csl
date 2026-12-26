@@ -1,0 +1,354 @@
+/* C#Lite - FASE 1 - ARCHIVO DIFICIL 2
+   Calificacion automatica por criterio (mayor complejidad y anidamiento).
+   Los casos invalidos se revisan por separado. */
+double puntos = 0.0;
+int aprobadas = 0;
+Console.WriteLine("===== ARCHIVO DIFICIL 2 =====");
+
+// 1. Sentencias if, else if y else - 5 puntos
+Console.WriteLine("\n--- 1. Sentencias if, else if y else ---");
+int nota1 = 92;
+int nota2 = 75;
+int nota3 = 61;
+int nota4 = 40;
+string cat1 = "";
+string cat2 = "";
+string cat3 = "";
+string cat4 = "";
+if (nota1 >= 90) { cat1 = "A"; } else if (nota1 >= 75) { cat1 = "B"; } else if (nota1 >= 61) { cat1 = "C"; } else { cat1 = "F"; }
+if (nota2 >= 90) { cat2 = "A"; } else if (nota2 >= 75) { cat2 = "B"; } else if (nota2 >= 61) { cat2 = "C"; } else { cat2 = "F"; }
+if (nota3 >= 90) { cat3 = "A"; } else if (nota3 >= 75) { cat3 = "B"; } else if (nota3 >= 61) { cat3 = "C"; } else { cat3 = "F"; }
+if (nota4 >= 90) { cat4 = "A"; } else if (nota4 >= 75) { cat4 = "B"; } else if (nota4 >= 61) { cat4 = "C"; } else { cat4 = "F"; }
+int estadoCal = 0;
+bool tieneBeca = true;
+if (nota1 >= 85 && tieneBeca) {
+    if (nota2 >= 80) {
+        estadoCal = 1;
+    } else if (nota2 >= 70) {
+        estadoCal = 2;
+    } else {
+        estadoCal = 3;
+    }
+} else {
+    estadoCal = 4;
+}
+Console.WriteLine("Esperado A B C F 2:", cat1, cat2, cat3, cat4, estadoCal);
+bool cumple1 = cat1 == "A" && cat2 == "B" && cat3 == "C" && cat4 == "F" && estadoCal == 2;
+double ganado1 = 0.0;
+if (cumple1) {
+    ganado1 = 5.0;
+    puntos = puntos + ganado1;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple1, "| Puntos:", ganado1, "/ 5");
+
+// 2. Condicionales y ciclos anidados - 5 puntos
+Console.WriteLine("\n--- 2. Condicionales y ciclos anidados ---");
+int conteoTriple = 0;
+int sumaMatriz = 0;
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 3; j++) {
+        int k = 1;
+        while (k <= 2) {
+            if ((i + j + k) % 2 == 0) {
+                conteoTriple++;
+                sumaMatriz += i * j;
+            }
+            k++;
+        }
+    }
+}
+// Suma de i*j sobre 1..3 x 1..3 es 36; para cada (i,j) exactamente un k in {1,2} hace i+j+k par
+// Conteo de numeros primos entre 2 y 20 (2,3,5,7,11,13,17,19 -> 8)
+int cantidadPrimos = 0;
+int sumaPrimos = 0;
+for (int n = 2; n <= 20; n++) {
+    bool esPrimo = true;
+    int div = 2;
+    while (div * div <= n) {
+        if (n % div == 0) {
+            esPrimo = false;
+            break;
+        }
+        div++;
+    }
+    if (esPrimo) {
+        cantidadPrimos++;
+        sumaPrimos += n;
+    }
+}
+Console.WriteLine("Esperado 9 36 8 77:", conteoTriple, sumaMatriz, cantidadPrimos, sumaPrimos);
+bool cumple2 = conteoTriple == 9 && sumaMatriz == 36 && cantidadPrimos == 8 && sumaPrimos == 77;
+double ganado2 = 0.0;
+if (cumple2) {
+    ganado2 = 5.0;
+    puntos = puntos + ganado2;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple2, "| Puntos:", ganado2, "/ 5");
+
+// 3. Ambitos de bloques de control - 4 puntos
+Console.WriteLine("\n--- 3. Ambitos de bloques de control ---");
+int x = 100;
+int y = 50;
+int rInterno1 = 0;
+int rInterno2 = 0;
+if (true) {
+    int x = 10;
+    int z = 5;
+    if (true) {
+        int y = 20;
+        rInterno1 = x + y + z; // 10 + 20 + 5 = 35
+    }
+    rInterno2 = x + y + z; // 10 + 50 + 5 = 65
+    y = y + 1; // modifica y global a 51
+}
+int sumaForAmbito = 0;
+for (int idx = 0; idx < 3; idx++) {
+    int x = idx * 2;
+    if (x > 0) {
+        int y = 1;
+        sumaForAmbito += x + y; // (2+1) + (4+1) = 8
+    }
+}
+// x global sigue siendo 100, y global es 51
+Console.WriteLine("Esperado 35 65 100 51 8:", rInterno1, rInterno2, x, y, sumaForAmbito);
+bool cumple3 = rInterno1 == 35 && rInterno2 == 65 && x == 100 && y == 51 && sumaForAmbito == 8;
+double ganado3 = 0.0;
+if (cumple3) {
+    ganado3 = 4.0;
+    puntos = puntos + ganado3;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple3, "| Puntos:", ganado3, "/ 4");
+
+// 4. Ciclo for - 5 puntos
+Console.WriteLine("\n--- 4. Ciclo for ---");
+int sumPares = 0;
+for (int p = 2; p <= 10; p += 2) {
+    sumPares += p; // 2+4+6+8+10 = 30
+}
+int tabla3 = 0;
+for (int t = 1; t <= 4; t++) {
+    tabla3 += 3 * t; // 3+6+9+12 = 30
+}
+int externo = 99;
+for (externo = 0; externo < 3; externo++) {
+    // verifica inicializacion con asignacion previa
+}
+Console.WriteLine("Esperado 30 30 3:", sumPares, tabla3, externo);
+bool cumple4 = sumPares == 30 && tabla3 == 30 && externo == 3;
+double ganado4 = 0.0;
+if (cumple4) {
+    ganado4 = 5.0;
+    puntos = puntos + ganado4;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple4, "| Puntos:", ganado4, "/ 5");
+
+// 5. Ciclo while - 5 puntos
+Console.WriteLine("\n--- 5. Ciclo while ---");
+// Fibonacci hasta el 7mo termino: 1, 1, 2, 3, 5, 8, 13
+int f1 = 1;
+int f2 = 1;
+int paso = 2;
+while (paso < 7) {
+    int sig = f1 + f2;
+    f1 = f2;
+    f2 = sig;
+    paso++;
+}
+// Suma de digitos de 4567 -> 4+5+6+7 = 22
+int num = 4567;
+int sumaDigitos = 0;
+while (num > 0) {
+    sumaDigitos += num % 10;
+    num = num / 10;
+}
+// Algoritmo de Euclides para MCD(48, 18) = 6
+int mcdA = 48;
+int mcdB = 18;
+while (mcdB != 0) {
+    int tempMcd = mcdA % mcdB;
+    mcdA = mcdB;
+    mcdB = tempMcd;
+}
+// Invertir numero 1234 -> 4321
+int orig = 1234;
+int invertido = 0;
+while (orig > 0) {
+    invertido = invertido * 10 + (orig % 10);
+    orig = orig / 10;
+}
+Console.WriteLine("Esperado 13 22 6 4321:", f2, sumaDigitos, mcdA, invertido);
+bool cumple5 = f2 == 13 && sumaDigitos == 22 && mcdA == 6 && invertido == 4321;
+double ganado5 = 0.0;
+if (cumple5) {
+    ganado5 = 5.0;
+    puntos = puntos + ganado5;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple5, "| Puntos:", ganado5, "/ 5");
+
+// 6. Sentencia break - 3 puntos
+Console.WriteLine("\n--- 6. Sentencia break ---");
+// Break solo afecta al ciclo mas interno
+int totalExterno = 0;
+for (int i = 1; i <= 4; i++) {
+    for (int j = 1; j <= 5; j++) {
+        if (j == 3) { break; }
+        totalExterno += 1; // 2 por cada i => 8
+    }
+}
+int wb = 0;
+while (true) {
+    wb++;
+    if (wb >= 4) { break; }
+}
+// Busqueda del primer multiplo comun de 4 y 6 mayor a 20 -> 24
+int encontrado = 0;
+for (int cand = 21; cand <= 100; cand++) {
+    if (cand % 4 == 0 && cand % 6 == 0) {
+        encontrado = cand;
+        break;
+    }
+}
+Console.WriteLine("Esperado 8 4 24:", totalExterno, wb, encontrado);
+bool cumple6 = totalExterno == 8 && wb == 4 && encontrado == 24;
+double ganado6 = 0.0;
+if (cumple6) {
+    ganado6 = 3.0;
+    puntos = puntos + ganado6;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple6, "| Puntos:", ganado6, "/ 3");
+
+// 7. Sentencia continue - 3 puntos
+Console.WriteLine("\n--- 7. Sentencia continue ---");
+// Continue en ciclos anidados
+int sumaContFor = 0;
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 4; j++) {
+        if (j == 2 || j == 4) { continue; }
+        sumaContFor += i * j; // j in {1,3} -> 4*1 + 4*2 + 4*3 = 24
+    }
+}
+int wc = 0;
+int sumaContWhile = 0;
+while (wc < 6) {
+    wc++;
+    if (wc % 2 == 0) { continue; }
+    sumaContWhile += wc; // 1 + 3 + 5 = 9
+}
+// Sumar numeros de 1..15 omitiendo multiplos de 3 y de 5: 1+2+4+7+8+11+13+14 = 60
+int sumaFiltrada = 0;
+for (int f = 1; f <= 15; f++) {
+    if (f % 3 == 0 || f % 5 == 0) { continue; }
+    sumaFiltrada += f;
+}
+Console.WriteLine("Esperado 24 9 60:", sumaContFor, sumaContWhile, sumaFiltrada);
+bool cumple7 = sumaContFor == 24 && sumaContWhile == 9 && sumaFiltrada == 60;
+double ganado7 = 0.0;
+if (cumple7) {
+    ganado7 = 3.0;
+    puntos = puntos + ganado7;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple7, "| Puntos:", ganado7, "/ 3");
+
+// 8. Incremento y decremento - 3 puntos
+Console.WriteLine("\n--- 8. Incremento y decremento ---");
+int incA = 0;
+int decB = 10;
+for (int r = 0; r < 5; r++) {
+    incA++;
+    if (r % 2 == 0) {
+        decB--;
+    }
+}
+// incA = 5, decB = 10 - 3 = 7
+double dblInc = 1.5;
+dblInc++;
+Console.WriteLine("Esperado 5 7 2.5:", incA, decB, dblInc);
+bool cumple8 = incA == 5 && decB == 7 && dblInc == 2.5;
+double ganado8 = 0.0;
+if (cumple8) {
+    ganado8 = 3.0;
+    puntos = puntos + ganado8;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple8, "| Puntos:", ganado8, "/ 3");
+
+// 9. Funcion int.Parse() - 2 puntos
+Console.WriteLine("\n--- 9. Funcion int.Parse() ---");
+string sNum1 = "15";
+string sNum2 = "-5";
+int ip1 = int.Parse(sNum1) * int.Parse("3") + int.Parse(sNum2); // 45 - 5 = 40
+int ip2 = int.Parse("007");
+Console.WriteLine("Esperado 40 7:", ip1, ip2);
+bool cumple9 = ip1 == 40 && ip2 == 7;
+double ganado9 = 0.0;
+if (cumple9) {
+    ganado9 = 2.0;
+    puntos = puntos + ganado9;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple9, "| Puntos:", ganado9, "/ 2");
+
+// 10. Funcion double.Parse() - 2 puntos
+Console.WriteLine("\n--- 10. Funcion double.Parse() ---");
+double dp1 = double.Parse("3.5") + double.Parse("4");
+double dp2 = double.Parse("-1.25") * 4;
+Console.WriteLine("Esperado 7.5 -5.0:", dp1, dp2);
+bool cumple10 = dp1 == 7.5 && dp2 == -5.0;
+double ganado10 = 0.0;
+if (cumple10) {
+    ganado10 = 2.0;
+    puntos = puntos + ganado10;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple10, "| Puntos:", ganado10, "/ 2");
+
+// 11. Funcion GetType() - 3 puntos
+Console.WriteLine("\n--- 11. Funcion GetType() ---");
+var gt1 = 5 + 2.5;
+var gt2 = 10 / 3;
+var gt3 = "a" + "b";
+var gt4 = (10 > 2) && false;
+var gt5 = 'Z';
+string r1 = gt1.GetType();
+string r2 = gt2.GetType();
+string r3 = gt3.GetType();
+string r4 = gt4.GetType();
+string r5 = gt5.GetType();
+string r6 = (100).GetType();
+string r7 = (10 + 20.5).GetType();
+string r8 = int.Parse("55").GetType();
+string r9 = double.Parse("55").GetType();
+Console.WriteLine("Esperado double int string bool char int double int double:", r1, r2, r3, r4, r5, r6, r7, r8, r9);
+bool cumple11 = r1 == "double" && r2 == "int" && r3 == "string" && r4 == "bool" && r5 == "char" && r6 == "int" && r7 == "double" && r8 == "int" && r9 == "double";
+double ganado11 = 0.0;
+if (cumple11) {
+    ganado11 = 3.0;
+    puntos = puntos + ganado11;
+    aprobadas = aprobadas + 1;
+}
+Console.WriteLine("Cumple:", cumple11, "| Puntos:", ganado11, "/ 3");
+
+Console.WriteLine("\n========================================");
+Console.WriteLine("RESUMEN DIFICIL 2");
+Console.WriteLine("Criterio | Maximo | Obtenido");
+Console.WriteLine("Sentencias if, else if y else | 5 |", ganado1);
+Console.WriteLine("Condicionales y ciclos anidados | 5 |", ganado2);
+Console.WriteLine("Ambitos de bloques de control | 4 |", ganado3);
+Console.WriteLine("Ciclo for | 5 |", ganado4);
+Console.WriteLine("Ciclo while | 5 |", ganado5);
+Console.WriteLine("Sentencia break | 3 |", ganado6);
+Console.WriteLine("Sentencia continue | 3 |", ganado7);
+Console.WriteLine("Incremento y decremento | 3 |", ganado8);
+Console.WriteLine("Funcion int.Parse() | 2 |", ganado9);
+Console.WriteLine("Funcion double.Parse() | 2 |", ganado10);
+Console.WriteLine("Funcion GetType() | 3 |", ganado11);
+Console.WriteLine("Criterios aprobados:", aprobadas, "/ 11");
+Console.WriteLine("TOTAL AUTOMATICO:", puntos, "/ 40");
+Console.WriteLine("FIN_DIFICIL_2");

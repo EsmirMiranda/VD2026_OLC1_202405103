@@ -3,6 +3,7 @@ package arbol.instrucciones;
 import arbol.Expresion;
 import arbol.Instruccion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 
 /**
@@ -22,6 +23,11 @@ public class SentenciaExpresion extends Instruccion {
     public Object ejecutar(Entorno env) {
         expresion.evaluar(env);
         return null;
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        expresion.verificar(amb);
     }
 
     @Override

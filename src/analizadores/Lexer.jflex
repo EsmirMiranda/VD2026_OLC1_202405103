@@ -119,6 +119,7 @@ COMENT_LINEA = "//" [^\r\n]*
     "List"      { return simbolo(sym.R_LIST, "Palabra reservada"); }
     "Console"   { return simbolo(sym.R_CONSOLE, "Palabra reservada"); }
     "WriteLine" { return simbolo(sym.R_WRITELINE, "Palabra reservada"); }
+    "autoria"   { return simbolo(sym.R_AUTORIA, "Palabra reservada"); }
 
     /* Literales */
     {DECIMAL}   { return simbolo(sym.DECIMAL, "Decimal (double)"); }

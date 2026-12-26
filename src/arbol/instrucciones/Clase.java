@@ -2,6 +2,7 @@ package arbol.instrucciones;
 
 import arbol.Instruccion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Contexto;
 import entorno.Entorno;
 import entorno.Instancia;
@@ -80,6 +81,33 @@ public class Clase extends Instruccion {
                     a.linea, a.columna));
         }
         return ins;
+    }
+
+    /** Devuelve la declaración de un atributo, o null si no existe. */
+    public Parametro atributo(String id) {
+        for (Parametro a : atributos) {
+            if (a.id.equals(id)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    /** Revisa los tipos de los atributos y el cuerpo de cada método, aunque la clase no se use. */
+    @Override
+    public void verificar(Ambito amb) {
+        if (amb.ctx.clases.get(nombre) != this) {
+            return; // La clase no se registró y su error ya fue reportado.
+        }
+        Ambito local = new Ambito(amb);
+        local.clase = nombre;
+        for (Parametro a : atributos) {
+            amb.intentar(() -> amb.ctx.validarTipo(a.tipo, a.linea, a.columna));
+            local.declarar(a.id, a.tipo);
+        }
+        for (Funcion f : listaMetodos) {
+            f.verificar(local);
+        }
     }
 
     @Override

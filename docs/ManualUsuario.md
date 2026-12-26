@@ -15,7 +15,7 @@
 | Menú **Reportes** | Reporte de errores, reporte de tokens, tabla de símbolos y reporte de AST. |
 | Barra de herramientas | Accesos rápidos a las opciones anteriores. |
 | Editor | Pestañas, una por archivo. Muestra los números de línea y resalta la línea actual. Una pestaña con `*` tiene cambios sin guardar. |
-| Consola | Parte inferior. Muestra lo que imprime `Console.WriteLine`, los errores semánticos en el momento en que ocurren y un resumen al terminar. |
+| Consola | Parte inferior. Muestra lo que imprimen `Console.WriteLine` y `autoria`, los errores semánticos (primero los hallados antes de ejecutar y luego los que ocurren durante la ejecución) y un resumen al terminar. |
 | Barra de estado | Línea y columna del cursor y ruta del archivo actual. |
 
 ## 3. Trabajar con archivos
@@ -31,8 +31,9 @@ Presionar **Ejecutar** o **F5**. El intérprete hace el análisis léxico, sint�
 archivo de la pestaña activa y lo ejecuta:
 
 1. Se registran las clases y funciones.
-2. Se ejecutan las declaraciones e instrucciones globales en orden.
-3. Si existe `void Main()`, se ejecuta.
+2. Se revisa la semántica de todo el código, aunque no se use.
+3. Se ejecutan las declaraciones e instrucciones globales en orden.
+4. Si existe `void Main()`, se ejecuta.
 
 Si hay errores sintácticos, el programa no se ejecuta y la consola los muestra. Los errores
 semánticos no detienen la ejecución: se registran y se continúa con la siguiente sentencia.
@@ -85,9 +86,6 @@ La carpeta `pruebas/` contiene ejemplos listos para abrir:
 
 | Archivo | Qué prueba |
 |---|---|
-| `01_ambitos.csl` | Variables globales, bloques y ámbitos. |
-| `02_operaciones.csl` | Operadores aritméticos, relacionales, lógicos, `+=`, `-=` y errores de tipos. |
-| `03_variables.csl` | Declaraciones, valores por defecto, `var`, `GetType`, `int.Parse`, `double.Parse`. |
-| `04_control.csl` | `if`, `for`, `while`, `break`, `continue`, funciones y recursión. |
-| `05_errores_lexicos_sintacticos.csl` | Errores léxicos y sintácticos con recuperación. |
-| `06_fase2_listas_clases.csl` | Listas, matrices, `foreach`, clases y `switch`. |
+| `CSharpLite_Facil_2.csl`, `CSharpLite_Intermedio_2.csl`, `CSharpLite_Dificil_2.csl` | Calificación por criterios de la Fase 1. No tienen `Main`, así que ese error es esperado. |
+| `fase2_requisitos.csl` | `switch`, `foreach`, `return`, listas, matrices, clases y funciones. Termina sin errores. |
+| `fase2_errores.csl` | Errores semánticos de la Fase 2. Reporta 9 errores. |

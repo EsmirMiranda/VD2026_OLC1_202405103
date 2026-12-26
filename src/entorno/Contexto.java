@@ -6,9 +6,11 @@ import errores.AbortarEjecucion;
 import errores.ErrorCompi;
 import errores.ErrorSemantico;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Estado global de una ejecución: entorno global, funciones, clases, salida
@@ -25,6 +27,8 @@ public class Contexto {
 
     private final StringBuilder salida = new StringBuilder();
     private final LinkedHashMap<String, Simbolo> simbolos = new LinkedHashMap<>();
+    /** Posiciones (línea:columna) de los errores hallados antes de ejecutar. */
+    private final Set<String> erroresPrevios = new HashSet<>();
     private int erroresSemanticos;
 
     public Contexto(List<ErrorCompi> errores) {
@@ -40,13 +44,26 @@ public class Contexto {
         return salida.toString();
     }
 
+    /** Registra un error del análisis semántico previo a la ejecución. */
+    public void errorPrevio(ErrorSemantico e) {
+        registrarError(e);
+        erroresPrevios.add(e.getLinea() + ":" + e.getColumna());
+    }
+
+    /** Registra un error de ejecución, salvo que ya se haya reportado antes de ejecutar. */
     public void error(ErrorSemantico e) {
-        errores.add(new ErrorCompi("Semántico", e.getMessage(), e.getLinea(), e.getColumna()));
-        salida.append("Error semántico: ").append(e.getMessage())
-                .append(" (línea ").append(e.getLinea()).append(", columna ").append(e.getColumna()).append(")\n");
+        if (!erroresPrevios.contains(e.getLinea() + ":" + e.getColumna())) {
+            registrarError(e);
+        }
         if (++erroresSemanticos >= MAX_ERRORES) {
             throw new AbortarEjecucion("Se detuvo la ejecución porque se alcanzaron " + MAX_ERRORES + " errores semánticos");
         }
+    }
+
+    private void registrarError(ErrorSemantico e) {
+        errores.add(new ErrorCompi("Semántico", e.getMessage(), e.getLinea(), e.getColumna()));
+        salida.append("Error semántico: ").append(e.getMessage())
+                .append(" (línea ").append(e.getLinea()).append(", columna ").append(e.getColumna()).append(")\n");
     }
 
     /** Guarda un símbolo para el reporte de tabla de símbolos. */

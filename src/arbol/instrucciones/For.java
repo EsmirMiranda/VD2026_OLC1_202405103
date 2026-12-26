@@ -5,6 +5,7 @@ import arbol.Instruccion;
 import arbol.NodoAst;
 import arbol.Retorno;
 import arbol.Senal;
+import entorno.Ambito;
 import entorno.Entorno;
 import errores.ErrorSemantico;
 
@@ -48,6 +49,21 @@ public class For extends Instruccion {
             actualizacion.ejecutar(ciclo);
         }
         return null;
+    }
+
+    @Override
+    public void verificar(Ambito amb) {
+        Ambito ciclo = new Ambito(amb);
+        ciclo.enCiclo = true;
+        ciclo.intentar(() -> inicializacion.verificar(ciclo));
+        ciclo.intentar(() -> Condiciones.verificar(condicion, ciclo, "for"));
+        ciclo.intentar(() -> actualizacion.verificar(ciclo));
+        cuerpo.verificar(ciclo);
+    }
+
+    @Override
+    public boolean termina() {
+        return Condiciones.siempreVerdadera(condicion) && !cuerpo.contieneBreak();
     }
 
     @Override

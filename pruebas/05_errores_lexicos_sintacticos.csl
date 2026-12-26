@@ -1,7 +1,0 @@
-void Main() {
-    int a = 5 ¬ 3;
-    int b = 10
-    Console.WriteLine("hola");
-    string s = "sin cerrar;
-    int @x = 4;
-}

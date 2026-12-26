@@ -29,7 +29,24 @@ public final class Tipos {
         if (destino.esReferencia() && v.tipo.base == TipoDato.NULL) {
             return v;
         }
-        throw new ErrorSemantico("Tipos incompatibles: no se puede asignar un valor de tipo '" + v.tipo
+        throw incompatibles(destino, v.tipo, contexto, linea, columna);
+    }
+
+    /** Igual que convertir, pero solo con los tipos: se usa antes de ejecutar. */
+    public static void verificar(Tipo destino, Tipo origen, String contexto, int linea, int columna) {
+        if (origen.base == TipoDato.VOID) {
+            throw new ErrorSemantico("La expresión asignada a " + contexto + " no devuelve ningún valor", linea, columna);
+        }
+        if (destino.esDesconocido() || origen.esDesconocido() || destino.equals(origen)
+                || destino.base == TipoDato.DOUBLE && origen.base == TipoDato.INT
+                || destino.esReferencia() && origen.base == TipoDato.NULL) {
+            return;
+        }
+        throw incompatibles(destino, origen, contexto, linea, columna);
+    }
+
+    private static ErrorSemantico incompatibles(Tipo destino, Tipo origen, String contexto, int linea, int columna) {
+        return new ErrorSemantico("Tipos incompatibles: no se puede asignar un valor de tipo '" + origen
                 + "' a " + contexto + " de tipo '" + destino + "'", linea, columna);
     }
 }

@@ -2,6 +2,7 @@ package arbol.expresiones;
 
 import arbol.Expresion;
 import arbol.NodoAst;
+import entorno.Ambito;
 import entorno.Entorno;
 import entorno.Tipo;
 import entorno.Tipos;
@@ -31,6 +32,15 @@ public class NuevaLista extends Expresion {
             lista.add(Tipos.convertir(elemento, e.evaluar(env), "un elemento de la lista", e.linea, e.columna));
         }
         return new Valor(Tipo.lista(elemento), lista);
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        amb.ctx.validarTipo(elemento, linea, columna);
+        for (Expresion e : elementos) {
+            Tipos.verificar(elemento, e.verificar(amb), "un elemento de la lista", e.linea, e.columna);
+        }
+        return Tipo.lista(elemento);
     }
 
     @Override

@@ -4,7 +4,9 @@ import arbol.Expresion;
 import arbol.NodoAst;
 import arbol.instrucciones.Clase;
 import arbol.instrucciones.Funcion;
+import entorno.Ambito;
 import entorno.Entorno;
+import entorno.Tipo;
 import entorno.Valor;
 import errores.ErrorSemantico;
 import java.util.ArrayList;
@@ -61,6 +63,27 @@ public class Llamada extends Expresion {
             n.agregar(e.ast());
         }
         return n;
+    }
+
+    public static List<Tipo> verificarArgumentos(List<Expresion> argumentos, Ambito amb) {
+        List<Tipo> tipos = new ArrayList<>();
+        for (Expresion e : argumentos) {
+            tipos.add(e.verificar(amb));
+        }
+        return tipos;
+    }
+
+    @Override
+    public Tipo verificar(Ambito amb) {
+        Clase clase = amb.clase == null ? null : amb.ctx.clases.get(amb.clase);
+        Funcion f = clase == null ? null : clase.metodos.get(nombre);
+        if (f == null) {
+            f = amb.ctx.funciones.get(nombre);
+        }
+        if (f == null) {
+            throw new ErrorSemantico("La función '" + nombre + "' no está definida", linea, columna);
+        }
+        return f.verificarLlamada(verificarArgumentos(argumentos, amb), linea, columna);
     }
 
     @Override
