@@ -1,15 +1,39 @@
-# Compilados
+# ===== Compilación (compilar.bat) =====
 /bin/
 /out/
 *.class
+/CSharpLite.jar
+/fuentes.txt
+/manifest.txt
 
-# Reportes generados al ejecutar
+# ===== Reportes HTML que genera el IDE al ejecutar =====
+# La barra inicial es necesaria: src/reportes/ es código fuente
 /reportes/
 
-# IDE / sistema
+# ===== Respaldos de JFlex (Lexer.java~) y de editores =====
+*~
+*.bak
+*.tmp
+*.swp
+
+# ===== Registros de Java =====
+*.log
+hs_err_pid*
+replay_pid*
+
+# ===== IDE =====
+# .vscode/ sí se sube: trae la configuración para compilar y ejecutar
 .idea/
 *.iml
+.classpath
+.project
+.settings/
+
+# ===== Sistema operativo =====
 .DS_Store
 Thumbs.db
-CSharpLite.jar
-fuentes.txt
+Desktop.ini
+~$*
+
+# No ignorar: lib/*.jar ni Lexer.java, Parser.java y sym.java.
+# compilar.bat los necesita y no los genera.
